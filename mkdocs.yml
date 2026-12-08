@@ -1,0 +1,150 @@
+site_name: DSS & Analytics — Appunti di studio
+site_description: Appunti rielaborati per preparare l'esame di Decision Support Systems and Analytics (Laurea Magistrale, a.a. 2026/27)
+site_url: https://xvenomme.github.io/dss-analytics/
+repo_name: dss-analytics
+repo_url: https://github.com/xVenomme/dss-analytics
+edit_uri: edit/main/docs/
+copyright: Appunti personali rielaborati. Non sostituiscono il materiale ufficiale del corso.
+
+theme:
+  name: material
+  language: it
+  icon:
+    logo: material/chart-timeline-variant-shimmer
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Tema scuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Tema chiaro
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.tabs.link
+
+plugins:
+  - search:
+      lang: it
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem
+  - pymdownx.caret
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.critic
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.smartsymbols
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+  - javascripts/quiz-data.js
+  - javascripts/flashcards-data.js
+  - javascripts/study.js
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - Home:
+      - index.md
+      - Calendario delle lezioni: calendario.md
+      - Come usare il sito: come-usare.md
+  - Esame:
+      - esame/index.md
+      - Piano di studio (fino al 14/12): esame/piano-studio.md
+      - Domande d'esame con risposta: esame/domande.md
+      - Quiz di autoverifica: esame/quiz.md
+      - Flashcard: esame/flashcard.md
+      - Formulario: esame/formulario.md
+      - Glossario: esame/glossario.md
+      - Tesine: esame/tesine.md
+  - Decisioni e DSS:
+      - teoria/decisioni/index.md
+      - 1 · Introduzione a DSS e Business Analytics: teoria/decisioni/01-introduzione.md
+      - 2 · Il processo decisionale: teoria/decisioni/02-processo-decisionale.md
+      - 3 · I sistemi di supporto alle decisioni: teoria/decisioni/03-dss.md
+  - Modelli:
+      - teoria/modelli/index.md
+      - 4 · Simulazione e programmazione matematica: teoria/modelli/04-programmazione-matematica.md
+      - 5 · Esercizi di formulazione: teoria/modelli/05-esercizi-formulazione.md
+      - 6 · Solutori: teoria/modelli/06-solutori.md
+      - 7 · Applicazioni in sanità: teoria/modelli/07-sanita.md
+      - 8 · Localizzazione e catena del freddo: teoria/modelli/08-localizzazione.md
+  - Complessità e TSP:
+      - teoria/complessita/index.md
+      - 9 · Complessità computazionale: teoria/complessita/09-complessita.md
+      - 10 · Il problema del commesso viaggiatore: teoria/complessita/10-tsp.md
+  - Euristiche:
+      - teoria/euristiche/index.md
+      - 11 · Introduzione agli algoritmi euristici: teoria/euristiche/11-intro-euristiche.md
+      - 12 · Euristiche costruttive: teoria/euristiche/12-costruttive.md
+      - 13 · Ricerca locale: teoria/euristiche/13-ricerca-locale.md
+      - 14 · Tabu Search: teoria/euristiche/14-tabu-search.md
+      - 15 · Simulated Annealing: teoria/euristiche/15-simulated-annealing.md
+      - 16 · Algoritmi genetici: teoria/euristiche/16-genetici.md
+      - 17 · Quantum Annealing: teoria/euristiche/17-quantum-annealing.md
+      - 18 · Altre metaeuristiche (I): teoria/euristiche/18-altre-metaeuristiche-1.md
+      - 19 · Altre metaeuristiche (II): teoria/euristiche/19-altre-metaeuristiche-2.md
+  - Casi reali e Analytics:
+      - teoria/analytics/index.md
+      - "20 · Caso: raccolta campioni di laboratorio": teoria/analytics/20-caso-campioni.md
+      - "21 · Caso: ordini in un magazzino": teoria/analytics/21-caso-magazzino.md
+      - 22 · Ottimizzazione con scenari e robusta: teoria/analytics/22-incertezza.md
+      - 23 · Ottimizzazione in condizioni di rischio: teoria/analytics/23-rischio.md
+      - 24 · Predictive analytics: teoria/analytics/24-predictive.md
+      - 25 · Alberi di classificazione ottimi: teoria/analytics/25-alberi-ottimi.md
+      - 26 · Approssimazione, online, prescriptive: teoria/analytics/26-approssimazione-online.md
+  - Laboratorio:
+      - laboratorio/index.md
+      - AMPL — le basi: laboratorio/ampl-basi.md
+      - AMPL — esercizi svolti: laboratorio/ampl-esercizi.md
+      - TSP in AMPL e generazione dinamica dei vincoli: laboratorio/ampl-tsp.md
+      - CPLEX: laboratorio/cplex.md
