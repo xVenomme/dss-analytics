@@ -20,6 +20,7 @@
 
 ## Consigli pratici
 
+- Su schermi stretti (telefono, finestra piccola) le sezioni in alto e il menu laterale sono nascosti: si aprono con l'icona **☰** in alto a sinistra. L'elenco completo degli argomenti è anche nella [home](index.md#teoria-tutti-gli-argomenti).
 - **Cerca** con la lente in alto (o tasto ++s++): trova anche dentro le formule e i riquadri.
 - Il **tema scuro** si attiva dall'icona in alto.
 - Le formule sono in MathJax: tasto destro su una formula per copiarla in LaTeX.

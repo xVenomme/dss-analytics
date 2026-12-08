@@ -12,7 +12,64 @@ Appunti **rielaborati** per l'esame di **Decision Support Systems and Analytics*
 !!! info "L'esame in due righe"
     **Prova scritta** con domande prevalentemente **aperte** su tutto il programma, più una **tesina** (teorica o implementativa), le cui modalità vengono presentate a lezione il 9/12. Il **laboratorio** si valuta a parte, con un **progetto** e una presentazione finale. Dettagli: [Esame](esame/index.md).
 
-## Da dove partire
+## Teoria: tutti gli argomenti
+
+Ogni pagina spiega l'argomento con definizioni, modelli ed esempi svolti, e finisce con le domande di verifica. Su schermi stretti l'intero menu del sito si apre con l'icona **☰** in alto a sinistra.
+
+<div class="grid cards" markdown>
+
+- **Decisioni e DSS**
+
+    - 1 · [Introduzione a DSS e Business Analytics](teoria/decisioni/01-introduzione.md)
+    - 2 · [Il processo decisionale](teoria/decisioni/02-processo-decisionale.md)
+    - 3 · [I sistemi di supporto alle decisioni](teoria/decisioni/03-dss.md)
+
+- **Modelli di programmazione matematica**
+
+    - 4 · [Simulazione e programmazione matematica](teoria/modelli/04-programmazione-matematica.md)
+    - 5 · [Esercizi di formulazione](teoria/modelli/05-esercizi-formulazione.md)
+    - 6 · [Solutori e linguaggi di modellazione](teoria/modelli/06-solutori.md)
+    - 7 · [Applicazioni in sanità](teoria/modelli/07-sanita.md)
+    - 8 · [Localizzazione e catena del freddo](teoria/modelli/08-localizzazione.md)
+
+- **Complessità e TSP**
+
+    - 9 · [Complessità computazionale](teoria/complessita/09-complessita.md)
+    - 10 · [Il problema del commesso viaggiatore](teoria/complessita/10-tsp.md)
+
+- **Euristiche e metaeuristiche**
+
+    - 11 · [Introduzione agli algoritmi euristici](teoria/euristiche/11-intro-euristiche.md)
+    - 12 · [Euristiche costruttive](teoria/euristiche/12-costruttive.md)
+    - 13 · [Ricerca locale](teoria/euristiche/13-ricerca-locale.md)
+    - 14 · [Tabu Search](teoria/euristiche/14-tabu-search.md)
+    - 15 · [Simulated Annealing](teoria/euristiche/15-simulated-annealing.md)
+    - 16 · [Algoritmi genetici](teoria/euristiche/16-genetici.md)
+    - 17 · [Quantum Annealing](teoria/euristiche/17-quantum-annealing.md)
+    - 18 · [Altre metaeuristiche: ILS, VNS, GLS, GRASP, ALNS](teoria/euristiche/18-altre-metaeuristiche-1.md)
+    - 19 · [Altre metaeuristiche: Scatter Search, Path Relinking, ACO, PSO](teoria/euristiche/19-altre-metaeuristiche-2.md)
+
+- **Casi reali, incertezza e analytics**
+
+    - 20 · [Caso: raccolta dei campioni biologici](teoria/analytics/20-caso-campioni.md)
+    - 21 · [Caso: ordini in un magazzino](teoria/analytics/21-caso-magazzino.md)
+    - 22 · [Scenari multipli e programmazione robusta](teoria/analytics/22-incertezza.md)
+    - 23 · [Decisioni in condizioni di rischio](teoria/analytics/23-rischio.md)
+    - 24 · [Predictive analytics](teoria/analytics/24-predictive.md)
+    - 25 · [Alberi di classificazione ottimi](teoria/analytics/25-alberi-ottimi.md)
+    - 26 · [Approssimazione, algoritmi online, prescriptive](teoria/analytics/26-approssimazione-online.md)
+
+- **Laboratorio**
+
+    - [Il modulo e il progetto d'esame](laboratorio/index.md)
+    - [AMPL — le basi](laboratorio/ampl-basi.md)
+    - [AMPL — esercizi svolti](laboratorio/ampl-esercizi.md)
+    - [TSP e generazione di vincoli](laboratorio/ampl-tsp.md)
+    - [CPLEX](laboratorio/cplex.md)
+
+</div>
+
+## Strumenti per l'esame
 
 <div class="grid cards" markdown>
 
