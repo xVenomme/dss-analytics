@@ -10,7 +10,7 @@ Appunti **rielaborati** per l'esame di **Decision Support Systems and Analytics*
 <div class="countdown" data-date="2026-12-14T18:00:00+01:00" data-label="Prova intermedia · lun 14/12/2026 ore 18 · aula N11"></div>
 
 !!! info "L'esame in due righe"
-    **Prova scritta** con domande prevalentemente **aperte** su tutto il programma, più una **tesina** (teorica o implementativa), le cui modalità vengono presentate a lezione il 9/12. Il **laboratorio** si valuta a parte, con un **progetto** e una presentazione finale. Dettagli: [Esame](esame/index.md).
+    **Prova scritta** con domande prevalentemente **aperte** su tutto il programma, più una **tesina** (teorica o implementativa), le cui modalità sono state presentate a lezione il 9/12 (vedi [Tesine](esame/tesine.md)). Il **laboratorio** si valuta a parte, con un **progetto** e una presentazione finale. Dettagli: [Esame](esame/index.md).
 
 ## Teoria: tutti gli argomenti
 
@@ -57,7 +57,9 @@ Ogni pagina spiega l'argomento con definizioni, modelli ed esempi svolti, e fini
     - 23 · [Decisioni in condizioni di rischio](teoria/analytics/23-rischio.md)
     - 24 · [Predictive analytics](teoria/analytics/24-predictive.md)
     - 25 · [Alberi di classificazione ottimi](teoria/analytics/25-alberi-ottimi.md)
-    - 26 · [Approssimazione, algoritmi online, prescriptive](teoria/analytics/26-approssimazione-online.md)
+    - 26 · [Approssimazione e algoritmi online](teoria/analytics/26-approssimazione-online.md)
+    - 27 · [Caso: donazione degli organi](teoria/analytics/27-caso-trapianti.md)
+    - 28 · [Conclusioni: analytics, prescriptive e DSS](teoria/analytics/28-conclusioni.md)
 
 - **Laboratorio**
 
@@ -94,7 +96,7 @@ flowchart TB
   E --> MH["<b>Metaeuristiche</b><br/>TS · SA · GA · QA · ILS · VNS<br/>GRASP · ALNS · ACO · PSO<br/>lezioni 16–21"]
   MH --> CR["<b>Casi reali</b><br/>campioni biologici · magazzino<br/>lezioni 22–23"]
   D --> U["<b>Incertezza e rischio</b><br/>criteri · robustezza · EVPI<br/>lezioni 23–25"]
-  CR --> A["<b>Analytics</b><br/>predictive · alberi ottimi<br/>approssimazione · prescriptive<br/>lezioni 25–28"]
+  CR --> A["<b>Analytics</b><br/>predictive · alberi ottimi<br/>approssimazione · online<br/>trapianti · prescriptive<br/>lezioni 25–28"]
   U --> A
   M -.-> L["<b>Laboratorio</b><br/>AMPL · CPLEX · progetto"]
 ```
@@ -105,7 +107,7 @@ flowchart TB
 | [Modelli](teoria/modelli/index.md) | simulazione, PL/PLI/PNL, esercizi di formulazione, solver, sanità, localizzazione | 4–10 |
 | [Complessità e TSP](teoria/complessita/index.md) | P, NP, NP-completezza, TSP e formulazioni | 11–12 |
 | [Euristiche](teoria/euristiche/index.md) | costruttive, ricerca locale, metaeuristiche, quantum annealing | 13–21 |
-| [Casi reali e Analytics](teoria/analytics/index.md) | casi reali, incertezza, rischio, predictive, OCT, approssimazione e online | 22–28 |
+| [Casi reali e Analytics](teoria/analytics/index.md) | casi reali, incertezza, rischio, predictive, OCT, approssimazione e online, trapianti, conclusioni | 22–28 |
 | [Laboratorio](laboratorio/index.md) | AMPL, TSP dinamico, CPLEX, progetto d'esame | venerdì |
 
 !!! note "Cosa sono (e cosa non sono) questi appunti"

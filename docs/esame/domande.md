@@ -329,18 +329,40 @@
 
     Rispetto a CART è più accurato a parità di profondità e non è miope, ma è più costoso. Si parte da CART come soluzione iniziale. → [pagina 25](../teoria/analytics/25-alberi-ottimi.md)
 
-??? exam "39. Algoritmi approssimati e online: definizioni ed esempi."
-    - **\(\rho\)-approssimato** (minimo): per ogni istanza \(z_A\le\rho z^*\). Esempi: list scheduling \(2-1/m\), Christofides 3/2, vertex cover 2.
-    - **Online**: decisioni irrevocabili senza conoscere il futuro. **\(c\)-competitivo**: \(A(\sigma)\le c\cdot OPT(\sigma)\), dove \(OPT\) conosce tutto in anticipo.
-    - **Ski rental**: affittare per \(B-1\) giorni e poi comprare è \((2-1/B)\)-competitivo, il meglio possibile per un algoritmo deterministico.
+??? exam "39. Algoritmi di approssimazione: definizione, un esempio con dimostrazione, classi."
+    - **Rapporto di approssimazione**: \(R_A(I)=\max\{OPT(I)/A(I),\ A(I)/OPT(I)\}\ge1\). Un algoritmo **polinomiale** è **\(\varepsilon\)-approssimante** se \(R_A(I)\le\varepsilon\) per **ogni** istanza. A differenza di un'euristica, la garanzia è **a priori**.
+    - **Vertex cover, 2-approssimante**: si prende un arco qualsiasi, si mettono **entrambi** gli estremi nella copertura e si tolgono gli archi incidenti. Gli archi scelti formano un matching \(M\): \(OPT\ge|M|\) e \(|C|=2|M|\), quindi \(|C|\le2\,OPT\).
+    - **Classi**: \(PO\subseteq FPTAS\subseteq PTAS\subseteq APX\subseteq NPO\). APX: \(\varepsilon\) costante (vertex cover, TSP metrico 3/2). FPTAS: zaino. TSP generale: nessuna costante se P ≠ NP.
 
     → [pagina 26](../teoria/analytics/26-approssimazione-online.md)
+
+??? exam "40. Algoritmi online e analisi competitiva: definizioni, problema degli sci, bin packing."
+    - **Online**: l'input arriva un pezzo alla volta e si decide senza conoscere il futuro. **\(c\)-competitivo**: \(A(\sigma)\le c\cdot OPT(\sigma)+\alpha\) per ogni sequenza, dove \(OPT\) è l'ottimo **offline**. Si pensa a un **avversario** che sceglie la sequenza peggiore.
+    - **Sci**: \(OPT=\min\{B,T\}\). "Affitta \(B-1\) giorni poi compra" costa al più \(2B-1\) contro \(B\): rapporto \(2-1/B\), il migliore tra i deterministici.
+    - **Bin packing**: Next Fit \(\le2\,OPT-1\); First Fit \(\le1{,}7\,OPT\); nessun algoritmo online scende sotto circa 1,54.
+    - **Limiti**: analisi troppo pessimistica (nel paging LRU e FIFO hanno lo stesso rapporto \(k\)). Alternative: analisi comparativa, aumento delle risorse, avversario diffuso.
+
+    → [pagina 26](../teoria/analytics/26-approssimazione-online.md)
+
+??? exam "41. Il caso della donazione degli organi: come si usano le tre analytics?"
+    - **Descriptive**: modello del processo (UML, EPC), statistica delle durate, **Monte Carlo** per la durata totale e i **percorsi critici** (con le medie si sottostima: \(E[\max]\ge\max E\)).
+    - **Predictive**: machine learning (alberi, regressione logistica, AdaBoost, reti neurali) per la **probabilità di consenso** dei familiari; le informazioni sui familiari migliorano tutti i modelli.
+    - **Prescriptive**: (1) simulazione delle **politiche** (esami prima o dopo il consenso), confronto **tempo–costo** e **dominanza**; (2) **PSUF**: MILP che minimizza il **costo atteso** con scadenza, poi **VaR/CVaR** della durata e frontiera di Pareto costo–rischio.
+    - Tutto confluisce in un **DSS** per il centro regionale trapianti.
+
+    → [pagina 27](../teoria/analytics/27-caso-trapianti.md)
+
+??? exam "42. Prescriptive analytics e kidney exchange."
+    - **Prescriptive**: dice **che cosa fare**. Parte dalle previsioni, produce regole d'azione chiare e usa il feedback delle azioni. Metodi: programmazione matematica, simulazione, modelli probabilistici, ML, algoritmi evolutivi. Per decidere servono un problema chiaro, dati di qualità, un modello e un DSS.
+    - **Kidney exchange**: coppie paziente–donatore incompatibili si scambiano i donatori. Nel grafo (arco \(i\to j\) se il donatore di \(i\) è compatibile con il paziente di \(j\)) si cercano **cicli disgiunti** di lunghezza \(\le L\) (3–4, perché gli interventi sono simultanei) che massimizzano i trapianti: \(\max\sum_c|c|x_c\), \(\sum_{c\ni i}x_c\le1\). Con \(L=2\) è un matching; con \(L\ge3\) è NP-difficile, ma permette più trapianti.
+
+    → [pagina 28](../teoria/analytics/28-conclusioni.md)
 
 ---
 
 ## Laboratorio (utile anche per lo scritto)
 
-??? exam "40. Spiega la generazione dinamica dei vincoli e perché è corretta."
+??? exam "43. Spiega la generazione dinamica dei vincoli e perché è corretta."
     1. Si risolve un **master** con un sottoinsieme \(F'\) dei vincoli.
     2. La **separazione** cerca un vincolo di \(F\) violato da \(x^*\).
     3. Se lo trova lo si aggiunge e si risolve di nuovo; altrimenti STOP.

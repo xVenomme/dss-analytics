@@ -141,7 +141,9 @@ nav:
       - 23 · Ottimizzazione in condizioni di rischio: teoria/analytics/23-rischio.md
       - 24 · Predictive analytics: teoria/analytics/24-predictive.md
       - 25 · Alberi di classificazione ottimi: teoria/analytics/25-alberi-ottimi.md
-      - 26 · Approssimazione, online, prescriptive: teoria/analytics/26-approssimazione-online.md
+      - 26 · Approssimazione e algoritmi online: teoria/analytics/26-approssimazione-online.md
+      - "27 · Caso: donazione degli organi": teoria/analytics/27-caso-trapianti.md
+      - "28 · Conclusioni: analytics, prescriptive e DSS": teoria/analytics/28-conclusioni.md
   - Laboratorio:
       - laboratorio/index.md
       - AMPL — le basi: laboratorio/ampl-basi.md

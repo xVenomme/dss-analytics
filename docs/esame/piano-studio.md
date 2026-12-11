@@ -17,7 +17,7 @@ Le caselle restano spuntate in questo browser. Per ogni blocco: leggi l'**In bre
 ### Mer 9/12 — Lezioni 27–28 in aula, poi applicazioni
 
 - [ ] Lezioni 27 (ore 8) e 28 (ore 12, aula N8): appunti su approssimazione, online, trapianti, **tesine**
-- [ ] Integrare [26 · Approssimazione e online](../teoria/analytics/26-approssimazione-online.md) e [Tesine](tesine.md)
+- [ ] [Tesine](tesine.md): segnare le regole dette a lezione
 - [ ] [6 · Solutori](../teoria/modelli/06-solutori.md), [7 · Sanità](../teoria/modelli/07-sanita.md), [8 · Localizzazione](../teoria/modelli/08-localizzazione.md)
 
 ### Gio 10/12 — Complessità, TSP, euristiche di base
@@ -44,6 +44,7 @@ Le caselle restano spuntate in questo browser. Per ogni blocco: leggi l'**In bre
 - [ ] [22 · Scenari e robustezza](../teoria/analytics/22-incertezza.md): criteri su una matrice
 - [ ] [23 · Rischio, EVPI, alberi decisionali](../teoria/analytics/23-rischio.md)
 - [ ] [24 · Predictive](../teoria/analytics/24-predictive.md) e [25 · Alberi ottimi](../teoria/analytics/25-alberi-ottimi.md)
+- [ ] [26 · Approssimazione e online](../teoria/analytics/26-approssimazione-online.md), [27 · Caso trapianti](../teoria/analytics/27-caso-trapianti.md), [28 · Conclusioni](../teoria/analytics/28-conclusioni.md)
 
 ### Lun 14/12 — Ripasso e prova
 

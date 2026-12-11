@@ -32,8 +32,8 @@ Le lezioni in aula si tengono martedì, mercoledì e venerdì. **Dal 6/11/2026 i
 | 24 | mer 25/11 | Scenari multipli. Programmazione robusta | [22](teoria/analytics/22-incertezza.md) |
 | 25 | mar 1/12 | Condizioni di rischio. Predictive analytics | [23](teoria/analytics/23-rischio.md), [24](teoria/analytics/24-predictive.md) |
 | 26 | mer 2/12 | Alberi di classificazione ottimi (seminario) | [25](teoria/analytics/25-alberi-ottimi.md) |
-| 27 | **mer 9/12, ore 8** | Approssimazione. Algoritmi online. Caso reale: DSS per i trapianti d'organo | [26](teoria/analytics/26-approssimazione-online.md) |
-| 28 | **mer 9/12, ore 12, aula N8** | Data analytics, prescriptive analytics e ottimizzazione. **Modalità d'esame e tesine** | [26](teoria/analytics/26-approssimazione-online.md), [Tesine](esame/tesine.md) |
+| 27 | mer 9/12, ore 8 | Approssimazione. Algoritmi online. Caso reale: DSS per i trapianti d'organo | [26](teoria/analytics/26-approssimazione-online.md), [27](teoria/analytics/27-caso-trapianti.md) |
+| 28 | mer 9/12, ore 12, aula N8 | Data analytics, prescriptive analytics e ottimizzazione. **Modalità d'esame e tesine** | [28](teoria/analytics/28-conclusioni.md), [Tesine](esame/tesine.md) |
 | 29 | **lun 14/12, ore 18, aula N11** | **Prova intermedia** | [Esame](esame/index.md) |
 
 Le date per l'assegnazione delle tesine teoriche e implementative saranno comunicate più avanti.

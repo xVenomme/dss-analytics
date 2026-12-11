@@ -1,7 +1,7 @@
 # Casi reali, incertezza e analytics
 
 !!! abstract "In questa sezione"
-    L'ultima parte del corso. Due **casi reali** in cui PLI e metaeuristiche si combinano (campioni biologici, magazzino); le decisioni **in condizioni di incertezza** (criteri di Wald, Hurwicz, Laplace, Savage, programmazione robusta) e **di rischio** (valore atteso, utilità, VaR/CVaR, EVPI, alberi decisionali); la **predictive analytics** e gli **alberi di classificazione ottimi**; per chiudere approssimazione, algoritmi online e **prescriptive analytics**.
+    L'ultima parte del corso. Due **casi reali** in cui PLI e metaeuristiche si combinano (campioni biologici, magazzino); le decisioni **in condizioni di incertezza** (criteri di Wald, Hurwicz, Laplace, Savage, programmazione robusta) e **di rischio** (valore atteso, utilità, VaR/CVaR, EVPI, alberi decisionali); la **predictive analytics** e gli **alberi di classificazione ottimi**; poi approssimazione e algoritmi online, il **caso dei trapianti** che attraversa tutte le analytics e le **conclusioni** sulla prescriptive analytics.
 
 | Lez. | Pagina | Cosa devi saper fare all'esame |
 |---|---|---|
@@ -11,7 +11,9 @@
 | 25 | [Condizioni di rischio](23-rischio.md) | valore atteso, utilità, media–varianza, VaR/CVaR, chance constraints, due stadi, EVPI; risolvere un albero decisionale |
 | 25 | [Predictive analytics](24-predictive.md) | CRISP-DM; classificazione vs regressione; CART con indice di Gini; matrice di confusione e metriche |
 | 26 | [Alberi ottimi (OCT)](25-alberi-ottimi.md) | spiegare la formulazione MIO di Bertsimas–Dunn: variabili, vincoli di instradamento, obiettivo; confronto con CART |
-| 27–28 | [Approssimazione, online, prescriptive](26-approssimazione-online.md) | rapporto di approssimazione e competitivo; esempi classici; il ruolo dell'ottimizzazione nella prescriptive analytics |
+| 27 | [Approssimazione e online](26-approssimazione-online.md) | rapporto di approssimazione; vertex cover 2-approssimante con dimostrazione; classi APX/PTAS/FPTAS; rapporto competitivo; problema degli sci; Next Fit e First Fit |
+| 27 | [Caso: donazione degli organi](27-caso-trapianti.md) | descriptive (Monte Carlo, percorsi critici), predictive (consenso), prescriptive (politiche tempo–costo, PSUF, VaR/CVaR), DSS |
+| 28 | [Conclusioni](28-conclusioni.md) | i 4 ingredienti dell'analytics; i tre passi; prescriptive analytics; kidney exchange; dove entra il DSS nel processo decisionale |
 
-!!! warning "Lezioni 27–28 (9/12)"
-    La pagina 26 è un'**anteprima** scritta prima delle lezioni: completala con quanto detto in aula, in particolare la **modalità d'esame delle tesine**.
+!!! info "Lezioni 27–28 (9/12)"
+    Le pagine 26, 27 e 28 seguono il materiale delle lezioni del 9/12. Le regole delle **tesine** non sono nelle slide: vedi la pagina [Tesine](../../esame/tesine.md).

@@ -1,7 +1,7 @@
 # Tesine
 
-!!! warning "Pagina da completare dopo la lezione del 9/12"
-    Le modalità delle **tesine teoriche** e **implementative** vengono presentate nella lezione 28 (mer 9/12, ore 12, aula N8). Le date di assegnazione saranno comunicate dal corso. Qui sotto c'è solo una traccia di lavoro da aggiornare con le regole ufficiali.
+!!! warning "Le regole ufficiali non sono nelle slide"
+    Le modalità delle **tesine teoriche** e **implementative** sono state presentate a voce nella lezione 28 (mer 9/12, ore 12, aula N8) e non compaiono nel materiale caricato. Usa la lista qui sotto per segnare quanto detto in aula e le comunicazioni ufficiali del corso; il resto della pagina è solo una traccia di lavoro.
 
 ## Cosa annotare a lezione
 
@@ -29,4 +29,4 @@
 6. **Conclusioni** e sviluppi futuri.
 
 !!! tip "Collegamenti utili"
-    Il [laboratorio](../laboratorio/index.md) usa lo stesso metodo sperimentale e propone idee di progetto (scheduling, smart city, last-mile, sanità, trapianti) che possono ispirare anche una tesina.
+    Il [laboratorio](../laboratorio/index.md) usa lo stesso metodo sperimentale e propone idee di progetto (scheduling, smart city, last-mile, sanità, trapianti) che possono ispirare anche una tesina. Spunti dalle ultime lezioni: [algoritmi online per il bin packing](../teoria/analytics/26-approssimazione-online.md#bin-packing-online), [scheduling con fallimenti (PSUF)](../teoria/analytics/27-caso-trapianti.md#fase-2-scheduling-con-fallimenti-irreversibili-psuf), [kidney exchange](../teoria/analytics/28-conclusioni.md#lo-scambio-di-reni-kidney-exchange-problem).

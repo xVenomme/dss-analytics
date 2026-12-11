@@ -14,6 +14,12 @@ Algoritmo ρ-approssimato
 Algoritmo online / c-competitivo
 :   Decide senza conoscere l'input futuro; è c-competitivo se costa al più c volte l'ottimo offline. → [26](../teoria/analytics/26-approssimazione-online.md)
 
+Analisi competitiva
+:   Valutazione di un algoritmo online confrontandolo con l'ottimo offline sulla sequenza peggiore, scelta da un avversario. È spesso troppo pessimistica. → [26](../teoria/analytics/26-approssimazione-online.md)
+
+APX, PTAS, FPTAS
+:   Classi di approssimazione: garanzia costante (APX); \(1+\varepsilon\) per ogni \(\varepsilon\), polinomiale in \(n\) (PTAS) o anche in \(1/\varepsilon\) (FPTAS). \(PO\subseteq FPTAS\subseteq PTAS\subseteq APX\subseteq NPO\). → [26](../teoria/analytics/26-approssimazione-online.md)
+
 Aspirazione (criterio di)
 :   Regola che permette una mossa tabu, tipicamente se porta a una soluzione migliore della migliore trovata. → [14](../teoria/euristiche/14-tabu-search.md)
 
@@ -47,8 +53,14 @@ Embedding
 EVPI
 :   Valore atteso dell'informazione perfetta: quanto si guadagna, in media, conoscendo in anticipo lo scenario. → [23](../teoria/analytics/23-rischio.md)
 
+EPC (Event-driven Process Chain)
+:   Diagramma di *business process modeling* che alterna eventi e funzioni collegati da connettori logici; usato per modellare il processo di donazione. → [27](../teoria/analytics/27-caso-trapianti.md)
+
 Feature (GLS)
 :   Caratteristica di una soluzione (es. un arco nel ciclo) che la GLS può penalizzare. → [18](../teoria/euristiche/18-altre-metaeuristiche-1.md)
+
+First Fit / Next Fit
+:   Algoritmi online per il bin packing: FF mette l'oggetto nel primo contenitore in cui entra (\(\le1{,}7\,OPT\)); NF tiene aperto un solo contenitore (\(\le2\,OPT-1\)). → [26](../teoria/analytics/26-approssimazione-online.md)
 
 Fitness
 :   Misura di qualità di un individuo in un algoritmo genetico. → [16](../teoria/euristiche/16-genetici.md)
@@ -71,6 +83,9 @@ Hurwicz (criterio di)
 ILS (Iterated Local Search)
 :   Ricerca locale ripetuta a partire da perturbazioni dell'ultimo ottimo locale. → [18](../teoria/euristiche/18-altre-metaeuristiche-1.md)
 
+Kidney exchange
+:   Scambio di donatori di rene tra coppie incompatibili: cicli disgiunti di lunghezza \(\le L\) (3–4) in un grafo di compatibilità che massimizzano i trapianti. → [28](../teoria/analytics/28-conclusioni.md)
+
 Model-driven DSS
 :   DSS centrato su un modello quantitativo usato per analisi what-if. → [3](../teoria/decisioni/03-dss.md)
 
@@ -87,19 +102,28 @@ Path Relinking
 :   Esplorazione delle soluzioni intermedie tra una soluzione iniziale e una guida. → [19](../teoria/euristiche/19-altre-metaeuristiche-2.md)
 
 Prescriptive analytics
-:   Analytics che suggerisce cosa fare, con ottimizzazione e simulazione alimentate dalle previsioni. → [26](../teoria/analytics/26-approssimazione-online.md)
+:   Analytics che suggerisce cosa fare: regole d'azione chiare ottenute con ottimizzazione e simulazione alimentate dalle previsioni, corrette con il feedback. → [28](../teoria/analytics/28-conclusioni.md)
 
 Prezzo ombra
 :   Variazione dell'ottimo per unità di aumento del termine noto di un vincolo. → [7](../teoria/modelli/07-sanita.md)
 
+Problema degli sci (ski rental)
+:   Affittare (1 al giorno) o comprare (\(B\)) senza sapere quanti giorni si scierà: "affitta \(B-1\) giorni poi compra" è \((2-1/B)\)-competitivo. → [26](../teoria/analytics/26-approssimazione-online.md)
+
 PSO (Particle Swarm Optimization)
 :   Metaeuristica a popolazione: particelle che si muovono con inerzia e attrazione verso il migliore personale e globale. → [19](../teoria/euristiche/19-altre-metaeuristiche-2.md)
+
+PSUF (Project Scheduling with Unrecoverable Failures)
+:   Scheduling di attività con durata, costo e probabilità di successo: un fallimento ferma il progetto. Si minimizza il costo atteso rispettando una scadenza (MILP). → [27](../teoria/analytics/27-caso-trapianti.md)
 
 QUBO
 :   Quadratic Unconstrained Binary Optimization: \(\min x^\top Qx\) con \(x\) binario. → [17](../teoria/euristiche/17-quantum-annealing.md)
 
 Rammarico (regret)
 :   Differenza tra l'impatto di una scelta e quello della scelta migliore nello stesso scenario. → [22](../teoria/analytics/22-incertezza.md)
+
+Rapporto di approssimazione
+:   \(R_A(I)=\max\{OPT(I)/A(I),\ A(I)/OPT(I)\}\ge1\); un algoritmo polinomiale è \(\varepsilon\)-approssimante se \(R_A(I)\le\varepsilon\) per ogni istanza. → [26](../teoria/analytics/26-approssimazione-online.md)
 
 RCL
 :   Restricted Candidate List: candidati tra cui la costruzione GRASP sceglie a caso. → [18](../teoria/euristiche/18-altre-metaeuristiche-1.md)
@@ -124,6 +148,9 @@ Totale unimodularità
 
 VaR
 :   Soglia dell'impatto superata con probabilità \(1-\alpha\). → [23](../teoria/analytics/23-rischio.md)
+
+Vertex cover
+:   Insieme minimo di nodi che tocca ogni arco. Prendere entrambi gli estremi degli archi di un matching dà una 2-approssimazione. → [26](../teoria/analytics/26-approssimazione-online.md)
 
 VNS (Variable Neighborhood Search)
 :   Metaeuristica che cambia sistematicamente vicinato quando non trova miglioramenti. → [18](../teoria/euristiche/18-altre-metaeuristiche-1.md)

@@ -48,16 +48,47 @@ P=(X,\Omega,F,f,D,\Pi),\qquad f:X\times\Omega\to F
 
 ## Garanzie di approssimazione
 
-| Problema | Algoritmo | \(\rho\) |
+\[
+R_A(I)=\max\left\{\frac{OPT(I)}{A(I)},\frac{A(I)}{OPT(I)}\right\}\ge1,\qquad A\ \varepsilon\text{-approssimante}\iff R_A(I)\le\varepsilon\ \ \forall I
+\]
+
+\(PO\subseteq FPTAS\subseteq PTAS\subseteq APX\subseteq NPO\) (strette se P ≠ NP)
+
+| Problema | Algoritmo | Garanzia |
 |---|---|---|
 | zaino 0-1 | greedy per densità + oggetto di profitto max | 1/2 |
+| zaino 0-1 | FPTAS | \(1+\varepsilon\) |
 | TSP metrico | doppio albero | 2 |
 | TSP metrico | Christofides | 3/2 |
 | TSP generale | — | nessuna costante (se P ≠ NP) |
-| vertex cover | matching massimale | 2 |
+| vertex cover | prendi entrambi gli estremi di un arco (matching) | 2 |
+| k-center | farthest-first | 2 |
+| set cover | greedy | \(\ln n\) |
+| bin packing offline | FFD | \(\frac{11}{9}OPT+\frac69\) |
 | \(P\,\Vert\,C_{max}\) | list scheduling | \(2-1/m\) |
 | \(P\,\Vert\,C_{max}\) | LPT | \(4/3-1/(3m)\) |
-| ski rental (online) | affitta \(B-1\) giorni poi compra | \(2-1/B\) (competitivo) |
+
+## Algoritmi online
+
+\[
+A\ c\text{-competitivo}\iff A(\sigma)\le c\cdot OPT(\sigma)+\alpha\quad\forall\sigma\qquad(OPT=\text{ottimo offline})
+\]
+
+| Problema | Algoritmo | Rapporto competitivo |
+|---|---|---|
+| sci (affitto 1/giorno, acquisto \(B\)) | affitta \(B-1\) giorni poi compra | \(2-1/B\) (\(OPT=\min\{B,T\}\)) |
+| bin packing | Next Fit | \(NF\le2\,OPT-1\) |
+| bin packing | First Fit / Best Fit | \(FF\le1{,}7\,OPT\) |
+| bin packing | qualsiasi algoritmo online | \(\ge\) circa 1,54 |
+| paging (cache di \(k\) pagine) | LRU, FIFO | \(k\) |
+| \(P\,\Vert\,C_{max}\) online | list scheduling | \(2-1/m\) |
+
+## Caso trapianti e kidney exchange
+
+- durata con rami paralleli: \(E[\max_k D_k]\ge\max_k E[D_k]\) → serve Monte Carlo
+- sequenza di test senza precedenze: prima chi ha \(c_i/(1-\pi_i)\) minore; costo atteso \(\sum_i c_i\prod_{k\text{ prima di }i}\pi_k\)
+- PSUF: \(\min\sum_{i,t}c_iQ_{it}\), \(Q_{it}\ge P_{t-1}-(1-x_{it})\)
+- kidney exchange: \(\max\sum_{c\in\mathcal C_L}|c|\,x_c\), \(\sum_{c\ni i}x_c\le1\); \(L=2\) matching, \(L\ge3\) NP-difficile
 
 ## Euristiche e ricerca locale
 

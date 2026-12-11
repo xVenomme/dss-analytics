@@ -123,7 +123,7 @@ Se \(c_{kt}=1\): \(L_t=N_t-N_{kt}\) (tutti i punti che non sono di classe \(k\))
 
 - I progressi dei **solutori MIO** rendono il modello risolvibile per profondità moderate; una soluzione di CART si può usare come **warm start**.
 - Estensione: split **multivariati** (iperpiani, \(a_t\) reale): alberi OCT-H.
-- È un esempio di **prescriptive/optimization meets machine learning**: un problema di apprendimento scritto e risolto come programmazione matematica (lo stesso spirito di [prescriptive analytics](26-approssimazione-online.md#prescriptive-analytics-e-ottimizzazione)).
+- È un esempio di **prescriptive/optimization meets machine learning**: un problema di apprendimento scritto e risolto come programmazione matematica (lo stesso spirito di [prescriptive analytics](28-conclusioni.md#prescriptive-analytics)).
 
 ---
 

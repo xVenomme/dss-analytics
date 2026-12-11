@@ -105,6 +105,16 @@ window.FLASHCARDS = [
   { t: "Analytics", f: "Algoritmo c-competitivo", b: "Online: A(σ) ≤ c·OPT(σ) (+ costante) per ogni sequenza σ; OPT conosce tutto in anticipo." },
   { t: "Analytics", f: "Ski rental", b: "Affittare B − 1 giorni poi comprare: (2 − 1/B)-competitivo, ottimo tra i deterministici." },
   { t: "Analytics", f: "Kidney exchange", b: "Coppie paziente–donatore incompatibili si scambiano i donatori lungo cicli di lunghezza ≤ L; max Σw_c·x_c con ogni coppia in al più un ciclo." },
+  { t: "Analytics", f: "Rapporto di approssimazione R_A(I)", b: "max{OPT(I)/A(I), A(I)/OPT(I)} ≥ 1. A è ε-approssimante se R_A(I) ≤ ε per ogni istanza I." },
+  { t: "Analytics", f: "Vertex cover 2-approssimante", b: "Scegli un arco, prendi entrambi gli estremi, togli gli archi incidenti. Archi scelti = matching M: OPT ≥ |M|, |C| = 2|M|." },
+  { t: "Analytics", f: "Classi di approssimazione", b: "PO ⊆ FPTAS ⊆ PTAS ⊆ APX ⊆ NPO (strette se P ≠ NP). APX: costante; set cover (ln n) e TSP generale fuori." },
+  { t: "Analytics", f: "Next Fit e First Fit (bin packing online)", b: "NF: un solo contenitore aperto, NF ≤ 2·OPT − 1. FF: il primo in cui entra, FF ≤ 1,7·OPT. Limite inferiore online ≈ 1,54." },
+  { t: "Analytics", f: "Limiti dell'analisi competitiva", b: "Troppo pessimistica (paging: LRU e FIFO entrambi k-competitivi). Alternative: analisi comparativa, resource augmentation, avversario diffuso." },
+  { t: "Analytics", f: "Caso trapianti: le tre analytics", b: "Descriptive: processo, durate, Monte Carlo, percorsi critici. Predictive: probabilità di consenso (ML). Prescriptive: politiche tempo–costo, PSUF + VaR/CVaR. Poi un DSS." },
+  { t: "Analytics", f: "PSUF", b: "Attività con durata, costo, prob. di successo; un fallimento ferma il progetto (si pagano le attività iniziate). Min costo atteso con scadenza: MILP indicizzato nel tempo." },
+  { t: "Analytics", f: "Politiche di gestione (caso trapianti)", b: "Precedenze esami–consenso. Simulazione Monte Carlo di ciascuna; durata media vs costo se il consenso è negato; si scartano le dominate (Pareto)." },
+  { t: "Analytics", f: "I 4 ingredienti dell'analytics", b: "Problema decisionale chiaro, dati di qualità, un modello (statistico, simulazione, ottimizzazione), un DSS che porti i risultati a chi decide." },
+  { t: "Analytics", f: "Prescriptive analytics", b: "Cosa conviene fare: regole d'azione chiare a partire dalle previsioni, uso del feedback. Metodi: programmazione matematica, simulazione, ML, probabilistici, evolutivi." },
 
   // Laboratorio
   { t: "Laboratorio", f: "I tre file AMPL", b: ".mod (modello), .dat (dati), .run (comandi: model, data, option solver, solve, display)." },
