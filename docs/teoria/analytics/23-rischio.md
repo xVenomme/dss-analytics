@@ -12,26 +12,27 @@
 
 ## Il modello
 
-Oltre a \(\Omega\) si conosce la **probabilità** \(\pi_\omega\) di ogni scenario (caso discreto) o la densità \(\pi(\omega)\) (caso continuo). Si riconduce il problema all'ottimizzazione di una funzione ausiliaria \(\varphi_\pi(x)\), ma, grazie all'ipotesi più forte, si possono costruire criteri con le proprietà che ci si aspettano da un decisore razionale.
+Rispetto all'ignoranza so una cosa in più: la **probabilità** \(\pi_\omega\) di ogni scenario (caso discreto) o la densità \(\pi(\omega)\) (caso continuo).
+Anche qui sostituisco \(f(x,\omega)\) con una funzione \(\varphi_\pi(x)\), ma ora, avendo più informazione, posso costruire criteri che si comportano come ci si aspetta da un decisore razionale.
 
-| Approccio | Cosa si ottimizza | Atteggiamento verso il rischio |
+| Approccio | Cosa ottimizzo | Atteggiamento verso il rischio |
 |---|---|---|
 | **valore atteso** | \(\max E[f(x,\omega)]=\sum_\omega\pi_\omega f(x,\omega)\) | **neutrale** |
-| **utilità attesa** | \(\max E[u(f(x,\omega))]\), \(u\) funzione di utilità del decisore | descritto da \(u\) (concava = **avverso**) |
+| **utilità attesa** | \(\max E[u(f(x,\omega))]\), con \(u\) = funzione di utilità del decisore | lo descrive \(u\) (concava = **avverso**) |
 | **media–varianza** (Markowitz) | \(\max E[f]-\lambda\,\mathrm{Var}[f]\) | avversione regolata da \(\lambda\) |
-| **misure di coda** | **VaR** (risultato superato con probabilità \(1-\alpha\)), **CVaR** (valore atteso nell'\(\alpha\%\) degli scenari peggiori) | avverso alle perdite estreme |
-| **vincoli probabilistici** (*chance constraints*) | i vincoli devono valere con probabilità \(\ge 1-\alpha\) | violazione accettata con probabilità \(\alpha\) |
-| **stocastica a due stadi** | si decide ora (1° stadio), si **corregge** dopo aver visto \(\omega\) (2° stadio, *recourse*); si minimizza il costo atteso totale | decisioni in più fasi |
+| **misure di coda** | **VaR** = risultato superato con probabilità \(1-\alpha\); **CVaR** = valore atteso nell'\(\alpha\%\) degli scenari peggiori | avverso alle perdite estreme |
+| **vincoli probabilistici** (*chance constraints*) | i vincoli devono valere con probabilità \(\ge 1-\alpha\) | accetto di violarli con probabilità \(\alpha\) |
+| **stocastica a due stadi** | decido ora (1° stadio), **correggo** dopo aver visto \(\omega\) (2° stadio, *recourse*); minimizzo il costo atteso totale | decisioni in più fasi |
 
-!!! note "Due osservazioni sul valore atteso"
-    - con probabilità **tutte uguali** coincide con il criterio di **Laplace**;
-    - **non** è il risultato che si otterrà: è una media su molte ripetizioni; in un singolo caso si ottiene uno dei valori possibili.
+!!! note "Due cose da ricordare sul valore atteso"
+    - con probabilità **tutte uguali** è proprio il criterio di **Laplace**;
+    - **non** è il risultato che otterrò: è una media su tante ripetizioni. In un singolo caso otterrò uno dei valori possibili.
 
 ---
 
 ## Esempio: scegliere la capacità di un impianto
 
-Un'azienda sceglie la capacità produttiva: **piccola (P)**, **media (M)** o **grande (G)**. Il profitto (migliaia di €) dipende dalla domanda futura:
+*(esempio mio)* Un'azienda sceglie la capacità produttiva: **piccola (P)**, **media (M)** o **grande (G)**. Il profitto (migliaia di €) dipende dalla domanda futura:
 
 | Decisione | Domanda bassa (\(\pi=0.3\)) | media (\(\pi=0.5\)) | alta (\(\pi=0.2\)) | **valore atteso** |
 |---|---|---|---|---|
@@ -39,11 +40,16 @@ Un'azienda sceglie la capacità produttiva: **piccola (P)**, **media (M)** o **g
 | M | 10 | 35 | 45 | **29.5** |
 | G | −20 | 30 | 70 | 23.0 |
 
-Con il valore atteso si sceglie **M**. Senza probabilità i criteri non sarebbero d'accordo (qui \(f\) è un **profitto**: si scambiano max e min): Wald (max del minimo) sceglie **P** (20), l'ottimismo **G** (70), Savage **M** (rammarico massimo: P 42, M 25, G 40).
+Con il valore atteso scelgo **M**.
+Senza probabilità i criteri non sarebbero d'accordo (qui \(f\) è un **profitto**, quindi max e min si scambiano):
+
+- Wald (max del minimo) → **P** (20);
+- ottimismo → **G** (70);
+- Savage → **M** (rammarico massimo: P 42, M 25, G 40).
 
 ### Valore dell'informazione perfetta (EVPI)
 
-Se si sapesse in anticipo lo scenario, si sceglierebbe sempre la decisione migliore: bassa → P (20), media → M (35), alta → G (70).
+Se sapessi in anticipo lo scenario, sceglierei sempre la decisione migliore: bassa → P (20), media → M (35), alta → G (70).
 
 \[
 E[\text{con informazione perfetta}] = 0.3\cdot20+0.5\cdot35+0.2\cdot70 = 37.5
@@ -52,19 +58,25 @@ E[\text{con informazione perfetta}] = 0.3\cdot20+0.5\cdot35+0.2\cdot70 = 37.5
 \text{EVPI} = 37.5 - 29.5 = 8
 \]
 
-È il **massimo** che conviene pagare per una previsione (es. un'indagine di mercato). Coincide con il **rammarico atteso minimo**: per M il rammarico è \((10, 0, 25)\) → \(0.3\cdot10+0.5\cdot0+0.2\cdot25=8\).
+In pratica: è il **massimo** che mi conviene pagare per una previsione (es. un'indagine di mercato).
+Da ricordare: è uguale al **rammarico atteso minimo**. Per M il rammarico è \((10, 0, 25)\) → \(0.3\cdot10+0.5\cdot0+0.2\cdot25=8\).
 
 ---
 
 ## Decisioni in più fasi: alberi decisionali
 
-La teoria delle decisioni estende i concetti precedenti al caso in cui le decisioni sono **distribuite nel tempo**: alcune variabili si fissano **dopo** che parte dell'incertezza si è rivelata (prima si assumeva: tutte le decisioni prima, poi tutti gli scenari).
+Finora: prima decido tutto, poi si rivelano gli scenari. Ma spesso le decisioni sono **distribuite nel tempo**: alcune le prendo **dopo** aver visto una parte dell'incertezza.
 
-- \(\square\) **nodo decisionale**: si sceglie un ramo;
+I pezzi dell'albero:
+
+- \(\square\) **nodo decisionale**: scelgo io il ramo;
 - \(\bigcirc\) **nodo aleatorio**: il ramo dipende dallo scenario, con la sua probabilità;
-- **foglie**: risultato finale.
+- **foglie**: il risultato finale.
 
-**Risoluzione all'indietro** (*rollback*): da destra a sinistra; nei nodi aleatori si calcola il **valore atteso**, nei nodi decisionali si sceglie il **ramo migliore**.
+**Risoluzione all'indietro** (*rollback*), da destra verso sinistra:
+
+- nei nodi aleatori calcolo il **valore atteso**;
+- nei nodi decisionali scelgo il **ramo migliore**.
 
 ```mermaid
 flowchart LR
@@ -87,38 +99,40 @@ flowchart LR
 ```
 
 ??? example "Risoluzione all'indietro con la seconda decisione"
-    Nuova possibilità: se si sceglie G e la domanda è **bassa**, si può lanciare una **campagna pubblicitaria** che costa 10 e riesce con probabilità 0.7 (profitto lordo 40), altrimenti il profitto resta −20.
+    Nuova possibilità: se ho scelto G e la domanda è **bassa**, posso lanciare una **campagna pubblicitaria** che costa 10 e riesce con probabilità 0.7 (profitto lordo 40); se fallisce il profitto resta −20.
 
     1. nodo "esito": \(0.7\cdot30+0.3\cdot(-30)=12\);
-    2. nodo "campagna?": \(\max(12,\,-20)=12\) → se la domanda è bassa **si lancia** la campagna;
+    2. nodo "campagna?": \(\max(12,\,-20)=12\) → se la domanda è bassa **lancio** la campagna;
     3. nodo "domanda" di G: \(0.3\cdot12+0.5\cdot30+0.2\cdot70=32.6\);
-    4. nodo iniziale: \(\max(24.1,\ 29.5,\ 32.6)\) → ora conviene **G**.
+    4. nodo iniziale: \(\max(24.1,\ 29.5,\ 32.6)\) → adesso conviene **G**.
 
-    **Poter decidere più tardi cambia la decisione di oggi**: la flessibilità ha un valore.
+    Morale: **poter decidere più tardi cambia la decisione di oggi** → la flessibilità ha un valore.
+
+(In aula l'esempio era il lancio di un prodotto, con la scelta di fare o no una campagna di marketing: stesso procedimento.)
 
 ---
 
 ## Riepilogo: che cosa si sa e come si decide
 
-| Situazione | Cosa si conosce | Criteri |
+| Situazione | Cosa conosco | Criteri |
 |---|---|---|
 | **ignoranza** | solo \(\Omega\) | Wald, ottimismo, Hurwicz, Laplace, Savage, eccedenze |
 | **programmazione robusta** | \(\Omega\), con moltissime soluzioni (problemi combinatori) | robustezza assoluta, deviazione robusta, robustezza relativa |
 | **rischio** | \(\Omega\) e le probabilità \(\pi_\omega\) | valore atteso, utilità attesa, media–varianza, VaR, CVaR, vincoli probabilistici |
-| **decisioni in più fasi** | \(\Omega\), \(\pi\) e l'ordine di decisioni ed eventi | albero decisionale, risoluzione all'indietro, valore dell'informazione |
+| **decisioni in più fasi** | \(\Omega\), \(\pi\) e l'ordine tra decisioni ed eventi | albero decisionale, risoluzione all'indietro, valore dell'informazione |
 
 ---
 
 ## Verifica
 
 ??? exam "Quali criteri si usano in condizioni di rischio e quale atteggiamento verso il rischio rappresentano?"
-    Valore atteso (neutrale), utilità attesa con u concava (avverso), media-varianza con λ (avversione regolabile), VaR/CVaR (avverso alle perdite estreme), vincoli probabilistici (si accetta una probabilità α di violazione), programmazione stocastica a due stadi (decisioni correttive dopo l'osservazione dello scenario).
+    Valore atteso (neutrale), utilità attesa con u concava (avverso), media-varianza con λ (avversione regolabile), VaR/CVaR (avverso alle perdite estreme), vincoli probabilistici (accetto una probabilità α di violarli), programmazione stocastica a due stadi (decisioni correttive dopo aver visto lo scenario).
 
 ??? exam "Che cos'è l'EVPI e come si calcola? Che relazione ha con il rammarico?"
-    È la differenza tra il valore atteso con informazione perfetta (scegliendo per ogni scenario la decisione migliore e mediando con le probabilità) e il miglior valore atteso senza informazione. È il massimo da pagare per una previsione perfetta e coincide con il minimo rammarico atteso.
+    È la differenza tra il valore atteso con informazione perfetta (per ogni scenario prendo la decisione migliore e faccio la media con le probabilità) e il miglior valore atteso senza informazione. È il massimo che conviene pagare per una previsione perfetta ed è uguale al rammarico atteso minimo.
 
 ??? exam "Come si costruisce e si risolve un albero decisionale?"
-    Si alternano nodi decisionali (scelte) e nodi aleatori (eventi con probabilità), con i risultati sulle foglie. Si risolve all'indietro: valore atteso nei nodi aleatori, massimo (o minimo) nei nodi decisionali. Permette di modellare decisioni in più fasi, in cui alcune scelte si fanno dopo aver osservato parte dell'incertezza.
+    Alterno nodi decisionali (scelte) e nodi aleatori (eventi con probabilità), con i risultati sulle foglie. Lo risolvo all'indietro: valore atteso nei nodi aleatori, massimo (o minimo) nei nodi decisionali. Serve per le decisioni in più fasi, dove alcune scelte le faccio dopo aver visto una parte dell'incertezza.
 
 ??? exam "Perché il valore atteso può non bastare?"
-    Perché è neutrale al rischio: due alternative con lo stesso valore atteso possono avere variabilità molto diverse, e un decisore avverso al rischio preferisce la meno variabile. Inoltre in una singola decisione non si ottiene il valore atteso ma uno dei risultati possibili. Si usano allora utilità attesa, media-varianza o misure di coda.
+    Perché è neutrale al rischio: due alternative con lo stesso valore atteso possono essere molto più o meno variabili, e chi è avverso al rischio preferisce la meno variabile. Inoltre in una singola decisione non ottengo il valore atteso ma uno dei risultati possibili. Per questo si usano utilità attesa, media-varianza o misure di coda.
