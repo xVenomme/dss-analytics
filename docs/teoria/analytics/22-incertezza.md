@@ -1,7 +1,10 @@
 # 22 · Decisioni con scenari multipli e programmazione robusta
 
 !!! abstract "In breve"
-    Nei problemi **in condizioni di incertezza** l'impatto \(f(x,\omega)\) dipende dall'alternativa \(x\) **e** dallo **scenario** \(\omega\), che il decisore non controlla e non conosce quando sceglie. Se non si conoscono probabilità (**ignoranza**) si sostituisce \(f(x,\omega)\) con un **criterio** \(\varphi(x)\): caso peggiore (**Wald**), caso ottimo, **Hurwicz**, **Laplace**, rammarico (**Savage**), eccedenze. Nessun criterio ha tutte le proprietà desiderabili. Per problemi combinatori si usa la **programmazione robusta**: **robustezza assoluta**, **deviazione robusta**, **robustezza relativa**; la complessità dipende dal criterio e dalla descrizione dell'incertezza (**scenari** o **intervalli**). Esempio guida: il **cammino minimo robusto**.
+    - **Incertezza** = l'impatto \(f(x,\omega)\) dipende dalla mia scelta \(x\) **e** dallo **scenario** \(\omega\), che non controllo e non conosco quando decido.
+    - Se non conosco nemmeno le probabilità (**ignoranza**) sostituisco \(f(x,\omega)\) con un **criterio** \(\varphi(x)\): caso peggiore (**Wald**), caso ottimo, **Hurwicz**, **Laplace**, rammarico (**Savage**), eccedenze. Nessun criterio ha tutte le proprietà che vorrei.
+    - Per problemi combinatori → **programmazione robusta**: **robustezza assoluta**, **deviazione robusta**, **robustezza relativa**. La complessità dipende dal criterio e da come descrivo l'incertezza (**scenari** o **intervalli**).
+    - Esempio guida: il **cammino minimo robusto**.
 
 *Lezioni 23–24 — mar 24/11 e mer 25/11/2026. Fonte principale delle slide: R. Cordone, "Metodi e modelli per le decisioni".*
 

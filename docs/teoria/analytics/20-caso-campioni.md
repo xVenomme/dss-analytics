@@ -1,7 +1,10 @@
 # 20 · Caso reale: trasporto dei campioni biologici
 
 !!! abstract "In breve"
-    Problema reale di sanità: raccogliere i **campioni biologici** dai **centri prelievo** e portarli al **laboratorio centrale (HUB)** con una flotta di veicoli in **più depositi**, rispettando le **finestre temporali** e la **vita utile** (*lifetime*) dei campioni. Un campione può essere **stabilizzato** (al più una volta) in un **centro spoke** per ottenere un **extra-lifetime**; negli spoke i campioni stabilizzati possono **cambiare veicolo** (*transfer*). È un **Multi-Depot Pickup and Delivery Problem with Transfers and Time Windows** con vincoli di lifetime. Si risolve con un **MILP time-indexed** (istanze piccole) e con una **ALNS ibrida** che esplora anche soluzioni non ammissibili penalizzandole (istanze reali).
+    - Problema reale di sanità: raccolgo i **campioni biologici** dai **centri prelievo** e li porto al **laboratorio centrale (HUB)** con veicoli in **più depositi**, rispettando **finestre temporali** e **vita utile** (*lifetime*) dei campioni.
+    - Un campione si può **stabilizzare** (al più una volta) in un **centro spoke** → guadagna un **extra-lifetime**; negli spoke i campioni stabilizzati possono **cambiare veicolo** (*transfer*).
+    - Tipo di problema: **Multi-Depot Pickup and Delivery Problem with Transfers and Time Windows** + vincoli di lifetime.
+    - Come si risolve: **MILP time-indexed** per le istanze piccole, **ALNS ibrida** per quelle reali (esplora anche soluzioni non ammissibili, penalizzandole).
 
 *Lezione 22 — mer 18/11/2026 (seminario). Approfondimento: Benini, Detti, Zabalo Manrique de Lara, Computers & Operations Research, 2022.*
 

@@ -1,7 +1,12 @@
 # 24 · Cenni di predictive analytics
 
 !!! abstract "In breve"
-    La **predictive analytics** impara dai dati storici le relazioni tra variabili esplicative e variabile da prevedere, e le applica a casi nuovi (a grana fine: una previsione per ogni cliente, prodotto, transazione). Un progetto si organizza con **CRISP-DM** (6 fasi iterative: business understanding, data understanding, data preparation, modeling, evaluation, deployment). Nel modeling si usa il **machine learning**: **classificazione** (output = classe) o **regressione** (output = numero). Gli **alberi di classificazione** sono interpretabili; **CART** li costruisce in modo **greedy** (indice di **Gini**). Si valuta su un **test set** (o k-fold cross validation) con **matrice di confusione**, accuratezza, TPR, TNR; attenzione a **overfitting/underfitting**. Costruire un classificatore è un **problema di ottimizzazione** → [alberi ottimi](25-alberi-ottimi.md).
+    - **Predictive analytics** = imparo dai dati storici il legame tra variabili esplicative e variabile da prevedere, poi lo applico a casi nuovi (a grana fine: una previsione per ogni cliente, prodotto, transazione).
+    - Un progetto si organizza con **CRISP-DM**: 6 fasi che si ripetono (business understanding, data understanding, data preparation, modeling, evaluation, deployment).
+    - Nel modeling uso il **machine learning**: **classificazione** (output = classe) o **regressione** (output = numero).
+    - **Alberi di classificazione**: facili da leggere; **CART** li costruisce in modo **greedy** (indice di **Gini**).
+    - Valutazione su un **test set** (o k-fold cross validation) con **matrice di confusione**, accuratezza, TPR, TNR. Occhio a **overfitting/underfitting**.
+    - Costruire un classificatore è un **problema di ottimizzazione** → [alberi ottimi](25-alberi-ottimi.md).
 
 *Lezione 25 — mar 1/12/2026*
 

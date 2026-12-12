@@ -1,7 +1,11 @@
 # 28 · Conclusioni: analytics, prescriptive e DSS
 
 !!! abstract "In breve"
-    Per **decidere meglio con i dati** servono quattro cose: un **problema decisionale chiaro** (chi decide, che cosa, con quali vincoli e obiettivi), **dati di qualità**, un **modello** (statistico, di simulazione o di ottimizzazione) e un **DSS** che porti i risultati a chi sceglie. Il valore dell'analytics si misura sulle **decisioni che migliora**. I tre passi (**descriptive**, **predictive**, **prescriptive**) si appoggiano l'uno sull'altro; il corso si è concentrato sulla **prescriptive**, cioè sull'**ottimizzazione**. In sanità le risorse sono scarse: esempi tipici sono lo **scambio di reni** (cicli disgiunti in un grafo), le cure domiciliari, i turni e le sale operatorie. Messaggio finale: **tra i dati e la decisione serve un modello**, e saperlo formulare è una competenza rara.
+    - Per **decidere meglio con i dati** servono 4 cose: un **problema decisionale chiaro** (chi decide, che cosa, con quali vincoli e obiettivi), **dati di qualità**, un **modello** (statistico, di simulazione o di ottimizzazione) e un **DSS** che porti i risultati a chi sceglie.
+    - Il valore dell'analytics si misura sulle **decisioni che migliora**.
+    - I tre gradini (**descriptive**, **predictive**, **prescriptive**) si appoggiano l'uno sull'altro; il corso si è concentrato sulla **prescriptive**, cioè sull'**ottimizzazione**.
+    - In sanità le risorse sono scarse: esempi tipici sono lo **scambio di reni** (cicli disgiunti in un grafo), le cure domiciliari, i turni e le sale operatorie.
+    - Messaggio finale: **tra i dati e la decisione serve un modello**, e saperlo formulare è una competenza rara.
 
 *Lezione 28 — mer 9/12/2026 (ore 12, aula N8)*
 

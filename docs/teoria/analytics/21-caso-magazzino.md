@@ -1,7 +1,13 @@
 # 21 · Caso reale: order batching e routing in magazzino
 
 !!! abstract "In breve"
-    In un grande e-commerce (caso **Blue Tomato**, Pferschy e Schauer, Univ. di Graz) gli operatori raccolgono a mano gli articoli degli ordini (**order picking**) spingendo un carrello. Due problemi: **order batching** (raggruppare gli ordini in **picklist** rispettando la capacità del carrello, senza dividere gli ordini) e **routing** (giro più corto per raccogliere gli articoli di una picklist = **TSP**). Particolarità: magazzino non standard su due piani, stoccaggio **caotico** (lo stesso articolo in **più posizioni**: bisogna anche scegliere quale visitare). Soluzione: **batching euristico con zone dinamiche** + routing con **inserimento** (farthest/cheapest) e **k-opt**, vicinissimo all'ottimo del TSP. Risultato: percorsi totali ridotti di circa **un terzo**.
+    - Contesto: grande e-commerce (caso **Blue Tomato**, Pferschy e Schauer, Univ. di Graz). Gli operatori raccolgono a mano gli articoli degli ordini (**order picking**) spingendo un carrello.
+    - Due problemi:
+        - **order batching** = raggruppo gli ordini in **picklist** rispettando la capacità del carrello, senza spezzare un ordine;
+        - **routing** = giro più corto per raccogliere gli articoli di una picklist → è un **TSP**.
+    - Cosa lo rende difficile: magazzino non standard su due piani, stoccaggio **caotico** (lo stesso articolo sta in **più posizioni** → devo anche scegliere quale visitare).
+    - Soluzione: **batching euristico con zone dinamiche** + routing con **inserimento** (farthest/cheapest) e **k-opt**, praticamente all'ottimo del TSP.
+    - Risultato: percorsi totali ridotti di circa **un terzo**.
 
 *Lezioni 22–23 — mer 18/11 e mar 24/11/2026. Approfondimento: Pferschy e Schauer, Electronic Notes in Discrete Mathematics, 2018.*
 

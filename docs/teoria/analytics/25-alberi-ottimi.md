@@ -1,7 +1,11 @@
 # 25 · Alberi di classificazione ottimi (OCT)
 
 !!! abstract "In breve"
-    **Bertsimas e Dunn (2017)** formulano la costruzione di un albero di classificazione di profondità massima \(D\) come un **MIO** (ottimizzazione intera mista): si decidono **insieme** tutti gli split (variabili \(a_t\), \(b_t\), \(d_t\)), l'assegnazione dei punti alle foglie (\(z_{it}\), \(l_t\)) e l'etichetta delle foglie (\(c_{kt}\)), minimizzando **errore di training + \(\alpha\cdot\)numero di split**. I vincoli di instradamento sono **big-M** sugli antenati sinistri/destri di ogni foglia, con un piccolo \(\varepsilon\) per rendere stretta la disuguaglianza. A differenza di CART (greedy), il modello trova l'albero **globalmente** ottimo (per profondità limitate).
+    - **Bertsimas e Dunn (2017)**: costruire un albero di classificazione di profondità massima \(D\) diventa un **MIO** (ottimizzazione intera mista).
+    - Decido **tutto insieme**: gli split (\(a_t\), \(b_t\), \(d_t\)), in che foglia finisce ogni punto (\(z_{it}\), \(l_t\)) e l'etichetta di ogni foglia (\(c_{kt}\)).
+    - Obiettivo: **errore di training + \(\alpha\cdot\)numero di split**.
+    - Vincoli di instradamento: **big-M** sugli antenati sinistri/destri di ogni foglia, con un piccolo \(\varepsilon\) per avere la disuguaglianza stretta.
+    - Differenza con CART (greedy): qui trovo l'albero **globalmente** ottimo (per profondità piccole).
 
 *Lezione 26 — mer 2/12/2026, a cura del prof. A. Pacifici (Univ. Roma "Tor Vergata")*
 

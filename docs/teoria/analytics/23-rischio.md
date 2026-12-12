@@ -1,7 +1,10 @@
 # 23 · Decisioni in condizioni di rischio e alberi decisionali
 
 !!! abstract "In breve"
-    Se si conoscono le **probabilità** degli scenari, l'impatto \(f(x,\omega)\) è una **variabile aleatoria** e lo si riassume in un indicatore scelto in base all'**atteggiamento verso il rischio**: **valore atteso** (neutrale), **utilità attesa** (funzione di utilità concava = avverso), **media–varianza** (Markowitz), **VaR/CVaR** (code), **vincoli probabilistici**, **programmazione stocastica a due stadi**. Il **valore dell'informazione perfetta** (EVPI) è il massimo che conviene pagare per conoscere lo scenario in anticipo e coincide con il **rammarico atteso minimo**. Le decisioni **in più fasi** si modellano con **alberi decisionali** risolti **all'indietro**.
+    - **Rischio** = conosco le **probabilità** degli scenari → l'impatto \(f(x,\omega)\) è una **variabile aleatoria**.
+    - La riassumo in un solo numero, scelto in base a come mi pongo verso il rischio: **valore atteso** (neutrale), **utilità attesa** (utilità concava = avverso), **media–varianza** (Markowitz), **VaR/CVaR** (guardo le code), **vincoli probabilistici**, **programmazione stocastica a due stadi**.
+    - **EVPI** (valore dell'informazione perfetta) = il massimo che mi conviene pagare per sapere prima lo scenario; è uguale al **rammarico atteso minimo**.
+    - Decisioni **in più fasi** → **alberi decisionali**, risolti **all'indietro**.
 
 *Lezione 25 — mar 1/12/2026*
 
