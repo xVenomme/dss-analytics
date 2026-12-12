@@ -1,7 +1,11 @@
 # 17 · Quantum Annealing
 
 !!! abstract "In breve"
-    Il **Quantum Annealing** (QA) è un metodo euristico per cercare il **minimo globale** di una funzione sfruttando la fisica quantistica (**sovrapposizione**, **entanglement**, **tunneling**). Si **codifica** il problema in un sistema di **qubit** la cui **Hamiltoniana** (energia) coincide con la funzione obiettivo: lo stato di minima energia = soluzione ottima. Il problema va scritto come **QUBO** (quadratico, senza vincoli, binario: i vincoli diventano **penalità**) o, equivalentemente, come modello di **Ising**. Pipeline (D-Wave): **QUBO → grafo del problema → topologia della QPU → embedding → annealing → letture ripetute**. Differenza dal SA: il SA **scavalca** le barriere grazie alla temperatura, il QA le **attraversa** per tunneling.
+    - **Quantum Annealing** (QA) = metodo euristico per cercare il **minimo globale** di una funzione usando la fisica quantistica (**sovrapposizione**, **entanglement**, **tunneling**).
+    - Idea: **codifico** il problema in un sistema di **qubit** la cui **Hamiltoniana** (energia) è proprio la funzione obiettivo → stato di minima energia = soluzione ottima.
+    - Il problema va scritto come **QUBO** (quadratico, senza vincoli, binario: i vincoli diventano **penalità**) o, in modo equivalente, come modello di **Ising**.
+    - Pipeline (D-Wave): **QUBO → grafo del problema → topologia della QPU → embedding → annealing → letture ripetute**.
+    - Differenza dal SA: il SA **scavalca** le barriere grazie alla temperatura, il QA le **attraversa** (tunneling).
 
 *Lezione 18 — ven 30/10/2026 (seminario dell'ing. S. Caroppo)*
 

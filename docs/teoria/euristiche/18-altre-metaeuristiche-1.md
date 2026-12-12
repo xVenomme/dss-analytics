@@ -1,7 +1,14 @@
 # 18 · Altre metaeuristiche (1): metodi a traiettoria
 
 !!! abstract "In breve"
-    Per uscire dai minimi locali si può agire su: la **soluzione iniziale** (multi-start, **ILS**), il **vicinato** (**VNS**), la **funzione obiettivo** (**DLS**, **GLS**), il **criterio di scelta** (SA, TS), la **costruzione** (**GRASP**) o usare **vicinati molto grandi** (**LNS/ALNS**). Le metaeuristiche si classificano in: traiettoria vs popolazione, ispirate o no alla natura, obiettivo statico vs dinamico, uno o più vicinati, con o senza memoria.
+    - Per uscire dai minimi locali posso agire su:
+        - la **soluzione iniziale** → multi-start, **ILS**;
+        - il **vicinato** → **VNS**;
+        - la **funzione obiettivo** → **DLS**, **GLS**;
+        - il **criterio di scelta** → SA, TS;
+        - la **costruzione** → **GRASP**;
+        - oppure uso **vicinati enormi** → **LNS/ALNS**.
+    - Classificazione delle metaeuristiche (5 criteri): traiettoria vs popolazione, ispirate o no alla natura, obiettivo statico vs dinamico, uno o più vicinati, con o senza memoria.
 
 *Lezioni 19–21 — mar 3/11, mer 4/11 e mar 17/11/2026*
 

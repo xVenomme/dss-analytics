@@ -1,7 +1,11 @@
 # 15 · Simulated Annealing
 
 !!! abstract "In breve"
-    Il **Simulated Annealing** (SA) è un **algoritmo a soglia con soglia probabilistica**: una mossa migliorativa si accetta sempre, una peggiorativa di \(\Delta>0\) si accetta con probabilità \(e^{-\Delta/\theta}\). La **temperatura** \(\theta\) parte alta (si esplora molto) e viene **abbassata** gradualmente (alla fine è una ricerca locale). Nasce dall'analogia con la **ricottura** dei metalli e dalla simulazione di **Metropolis** (1953); applicato all'ottimizzazione combinatoria da **Kirkpatrick, Gelatt e Vecchi** (1983). Ingredienti: vicinato, funzione costo, **schema di raffreddamento** (\(\theta_0\), \(\alpha\), \(L\), arresto). Converge all'ottimo solo con raffreddamento **logaritmico** (troppo lento): in pratica è un'euristica.
+    - **Simulated Annealing** (SA) = **algoritmo a soglia con soglia probabilistica**: una mossa che migliora la accetto sempre; una che peggiora di \(\Delta>0\) la accetto con probabilità \(e^{-\Delta/\theta}\).
+    - La **temperatura** \(\theta\) parte alta (esploro tanto) e la **abbasso** piano piano (alla fine è una ricerca locale).
+    - Nasce dall'analogia con la **ricottura** dei metalli e dalla simulazione di **Metropolis** (1953); portato all'ottimizzazione combinatoria da **Kirkpatrick, Gelatt e Vecchi** (1983).
+    - Ingredienti: vicinato, funzione costo, **schema di raffreddamento** (\(\theta_0\), \(\alpha\), \(L\), arresto).
+    - Converge all'ottimo solo con raffreddamento **logaritmico** (troppo lento) → in pratica è un'euristica.
 
 *Lezioni 16–17 — mar 27/10 e mer 28/10/2026*
 

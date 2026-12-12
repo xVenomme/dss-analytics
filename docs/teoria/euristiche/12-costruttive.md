@@ -1,7 +1,9 @@
 # 12 · Euristiche costruttive
 
 !!! abstract "In breve"
-    I metodi costruttivi partono da una soluzione **parziale** (spesso vuota) e aggiungono elementi finché la soluzione è **completa e ammissibile**, di solito con una scelta **greedy** (la migliore localmente, senza tornare indietro). **Knapsack**: greedy per profitto, per **densità** \(p_i/w_i\), e la versione che confronta con l'oggetto di profitto massimo (garanzia **1/2**). **TSP**: inserimento (nearest neighbor, nearest/farthest/cheapest/random insertion), **savings** (Clarke-Wright), **alberi ricoprenti** (doppio albero: garanzia **2**; **Christofides**: **3/2**, solo TSP metrico), metodi **geometrici** (inviluppo, sezioni, sweep).
+    - **Metodo costruttivo** = parto da un pezzo di soluzione (spesso vuoto) e aggiungo elementi finché la soluzione è **completa e ammissibile**. Di solito la scelta è **greedy**: prendo la cosa migliore adesso, senza mai tornare indietro.
+    - **Knapsack**: greedy per profitto, per **densità** \(p_i/w_i\), e la versione che confronta con l'oggetto più prezioso (garanzia **1/2**).
+    - **TSP**: inserimento (nearest neighbor, nearest/farthest/cheapest/random insertion), **savings** (Clarke-Wright), **alberi ricoprenti** (doppio albero: garanzia **2**; **Christofides**: **3/2**, solo TSP metrico), metodi **geometrici** (inviluppo, sezioni, sweep).
 
 *Lezioni 13–14 — mar 20/10 e mer 21/10/2026*
 
@@ -9,7 +11,11 @@
 
 ## Knapsack 0-1
 
-\(n\) oggetti con peso \(w_i\) e profitto \(p_i\), capacità \(B\): \(\max\sum_ip_ix_i\) s.t. \(\sum_iw_ix_i\le B\), \(x_i\in\{0,1\}\).
+\(n\) oggetti con peso \(w_i\) e profitto \(p_i\), zaino di capacità \(B\): scelgo gli oggetti di profitto totale massimo senza superare la capacità.
+
+\[
+\max\sum_ip_ix_i\quad\text{s.t.}\quad \sum_iw_ix_i\le B,\quad x_i\in\{0,1\}
+\]
 
 === "Greedy 1: per profitto"
     Ordino per \(p_1\ge p_2\ge\dots\ge p_n\) e inserisco finché c'è posto.
@@ -139,7 +145,9 @@ Per TSP nel **piano** (euclidei).
     2. Per ogni lato \((v_i,v_j)\) si calcola il costo minimo \(w_{ij}\) per inserire un punto interno \(v_h\): \(w_{ij}=\min\{c_{ih}+c_{hj}\}\) (i punti a "costo" \(w\) stanno su un'**ellisse** di fuochi \(v_i,v_j\)).
     3. Si sceglie il lato migliore, si inserisce il punto → nuovo poligono \(P_1\); si ripete finché tutti i punti sono sul perimetro.
 
-    Metodo detto **frattale** (*frangere*: si spezza un lato). Se si considerano solo i punti dalla parte giusta di ogni lato, la soluzione è **senza incroci** (proprietà di ogni tour ottimo euclideo). Esistono però istanze (punti su una circonferenza interna a un quadrato) dove il risultato è nettamente peggiore dell'ottimo.
+    Metodo detto **frattale** (*frangere*: inserire un punto = spezzare un lato). Se per ogni lato considero solo i punti dalla parte giusta (la retta del lato divide il poligono in due), la soluzione è **senza incroci** (proprietà di ogni tour ottimo euclideo).
+
+    Occhio però: può venire molto peggio dell'ottimo. Esempio: 4 punti ai vertici di un quadrato e tantissimi punti su una circonferenza interna di raggio \(r\). L'ottimo tende a \(2\pi r+8r\approx 14{,}3\,r\), il metodo frattale arriva a circa \(20{,}5\,r\).
 
 === "A sezioni (strisce)"
     Adatto a soluzioni *quick and dirty* di tante istanze. **Algoritmo B** (cammino hamiltoniano in una regione di altezza \(h\)):

@@ -1,7 +1,10 @@
 # 13 · Ricerca locale
 
 !!! abstract "In breve"
-    La **ricerca locale** parte da una soluzione ammissibile \(x\), esplora un **intorno** (vicinato) \(N(x)\) e si sposta su una soluzione migliore finché ne trova; si ferma in un **ottimo locale**. Scelte chiave: **soluzione iniziale** (anche multistart), **vicinato** (e sua **forza**), **esplorazione** (*first improvement* vs *steepest descent*). Per il TSP: **2-opt** (\(O(n^2)\)), **3-opt** (\(O(n^3)\), 8 riconnessioni), **k-opt**, **Or-opt**. La **ricerca locale a profondità variabile** (Kernighan-Lin per la partizione uniforme di grafi, Lin-Kernighan per il TSP) accetta anche passi intermedi peggioranti: primo tentativo di **sfuggire ai minimi locali**, che porta alle **metaeuristiche**.
+    - **Ricerca locale** = parto da una soluzione ammissibile \(x\), guardo le soluzioni "vicine" (l'**intorno** o vicinato \(N(x)\)) e mi sposto su una migliore finché ne trovo. Quando non ce ne sono più sono in un **ottimo locale** e mi fermo.
+    - Scelte chiave: **soluzione iniziale** (anche multistart), **vicinato** (e quanto è **forte**), **esplorazione** (*first improvement* vs *steepest descent*).
+    - TSP: **2-opt** (\(O(n^2)\)), **3-opt** (\(O(n^3)\), 8 riconnessioni), **k-opt**, **Or-opt**.
+    - **Ricerca locale a profondità variabile** (Kernighan-Lin per la partizione di grafi, Lin-Kernighan per il TSP): accetta anche passi intermedi che peggiorano → primo tentativo di **scappare dai minimi locali** → da qui nascono le **metaeuristiche**.
 
 *Lezioni 14–15 — mer 21/10 e ven 23/10/2026*
 
@@ -9,7 +12,7 @@
 
 ## L'idea
 
-Andare **per tentativi**: data \(x\) (problema di minimo, valore \(f(x)\)):
+È l'approccio più istintivo: andare **per tentativi**. Data \(x\) (problema di minimo, valore \(f(x)\)):
 
 1. si definisce un **intorno** \(N(x)\);
 2. si cerca in \(N(x)\) una \(y\) con \(f(y)<f(x)\);
@@ -172,7 +175,19 @@ Si cercano due insiemi di \(k\) coppie di nodi:
 
 tali che: \(v_{p_i},v_{q_i}\) **adiacenti** nel tour; \(v_{q_i},v_{p_{i+1}}\) e \(v_{q_k},v_{p_1}\) **non adiacenti**; \(T\setminus C\cup C'\) è un ciclo hamiltoniano **più corto**.
 
-L'algoritmo estende la sequenza un arco alla volta finché il **guadagno parziale** \(G_i=\sum_j (c_{p_jq_j}-c_{q_jp_{j+1}})\) resta positivo, ricorda il miglior \(k\) trovato e alla fine applica la sequenza migliore (se migliora). È alla base delle migliori euristiche per il TSP (es. LKH di Helsgaun).
+Esempio: \(C=\{(1,2),(5,4),(10,9)\}\) → \(C'=\{(2,5),(4,10),(9,1)\}\) (ogni \(q_i\) si collega al \(p\) successivo, l'ultimo torna a \(p_1\)).
+
+**Versione semplificata, passo per passo**
+
+1. \(G:=0\), \(k:=1\). Scelgo due nodi consecutivi nel tour, \(v_{p_1}, v_{q_1}\); \(C:=\{(v_{p_1},v_{q_1})\}\), \(i:=1\).
+2. Cerco due nodi \(x,y\) tali che:
+    - \(x,y\) sono consecutivi nel tour e \((x,y)\notin C\);
+    - sostituendo gli archi di \(C\) più \((x,y)\) con \((v_{q_1},v_{p_2}),\dots,(v_{q_i},x),(y,v_{p_1})\) ottengo ancora un ciclo;
+    - il guadagno resta positivo: \(G_i + c_{p_iq_i} + c_{xy} - c_{q_ix} - c_{yp_1} > 0\), con \(G_i=\sum_{j<i}(c_{p_jq_j}-c_{q_jp_{j+1}})\).
+    - Se trovo \(x,y\): li aggiungo (\(v_{p_{i+1}}:=x\), \(v_{q_{i+1}}:=y\)); se il guadagno supera il miglior \(G\) visto, aggiorno \(G\) e \(k:=i+1\); \(i:=i+1\) e ripeto il passo 2. Se non li trovo, vado al passo 3.
+3. Se \(k>1\) applico al tour i \(k\) scambi migliori (tolgo \(C\), metto \(C'\)) e riparto con la ricerca locale; altrimenti mi fermo e restituisco il tour.
+
+In pratica: allungo la sequenza un arco alla volta finché il **guadagno parziale** resta positivo, mi ricordo il miglior \(k\) e alla fine applico la sequenza migliore (se migliora). È alla base delle migliori euristiche per il TSP (es. LKH di Helsgaun).
 
 ---
 

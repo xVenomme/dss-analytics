@@ -1,7 +1,10 @@
 # 14 · Tabu Search
 
 !!! abstract "In breve"
-    La **Tabu Search** (Glover, 1986) esce dai minimi locali spostandosi **a ogni iterazione sulla migliore soluzione non tabu del vicinato, anche se peggiore** della corrente. Per non **ciclare** usa una **memoria a breve termine**, la **tabu list**, che vieta per un certo numero di iterazioni (**tabu tenure**) le mosse inverse a quelle appena fatte (si memorizzano **attributi**, non soluzioni). I **criteri di aspirazione** permettono di violare un tabu (tipicamente se si ottiene una soluzione migliore della migliore trovata). Memorie a medio/lungo termine servono per **intensificazione** e **diversificazione**. Varianti: probabilistica, a soglia, **reattiva**.
+    - **Tabu Search** (Glover, 1986): per uscire dai minimi locali, a ogni iterazione mi sposto sulla **migliore soluzione non tabu del vicinato, anche se è peggiore** di quella corrente.
+    - Per non girare in tondo uso una **memoria a breve termine**, la **tabu list**: per un certo numero di iterazioni (**tabu tenure**) vieto le mosse che annullano quelle appena fatte. Memorizzo **attributi** (mosse, archi), non soluzioni intere.
+    - **Criteri di aspirazione** = quando posso ignorare un divieto (di solito: se la mossa mi dà una soluzione migliore della migliore trovata).
+    - Memorie a medio/lungo termine → **intensificazione** e **diversificazione**. Varianti: probabilistica, a soglia, **reattiva**.
 
 *Lezione 16 — mar 27/10/2026*
 

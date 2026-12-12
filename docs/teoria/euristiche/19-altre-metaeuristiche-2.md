@@ -1,7 +1,12 @@
 # 19 · Altre metaeuristiche (2): metodi a popolazione
 
 !!! abstract "In breve"
-    I metodi **a popolazione** fanno evolvere un **insieme** di soluzioni. **Metodi di ricombinazione**: deterministici (**Scatter Search**, **Path Relinking**) o stocastici (algoritmi genetici/memetici, strategie evolutive). **Swarm intelligence**: **Ant Colony Optimization** (costruzione guidata da **feromone** + euristica, evaporazione e rinforzo), **Particle Swarm Optimization** (particelle con velocità = inerzia + componente cognitiva + sociale), **Artificial Bee Colony** (api operaie, osservatrici, esploratrici).
+    - **Metodi a popolazione** = faccio evolvere un **insieme** di soluzioni, non una sola.
+    - **Metodi di ricombinazione**: deterministici (**Scatter Search**, **Path Relinking**) o stocastici (algoritmi genetici/memetici, strategie evolutive).
+    - **Swarm intelligence** (intelligenza dello sciame):
+        - **Ant Colony Optimization**: ogni formica costruisce una soluzione guidata da **feromone** + euristica; il feromone evapora e si rinforza;
+        - **Particle Swarm Optimization**: particelle con velocità = inerzia + spinta verso il proprio record + spinta verso il record dello sciame;
+        - **Artificial Bee Colony**: api operaie, osservatrici, esploratrici.
 
 *Lezione 21 — mar 17/11/2026*
 

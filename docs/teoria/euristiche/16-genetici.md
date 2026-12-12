@@ -1,7 +1,9 @@
 # 16 · Algoritmi genetici
 
 !!! abstract "In breve"
-    Gli **algoritmi genetici** (Holland, 1975) sono metaeuristiche **di popolazione** ispirate all'evoluzione: una **popolazione** di soluzioni (**cromosomi**, stringhe di **geni**) evolve per **generazioni** tramite **selezione** dei genitori (in base alla **fitness**), **crossover** (ricombinazione), **mutazione** (diversificazione) e **ricambio generazionale**. Sono *weak methods*: servono poche conoscenze sul problema (basta saper valutare una soluzione). Il punto critico è la **rappresentazione**: crossover e mutazione possono generare figli **non ammissibili**, gestiti con **penalità** nella fitness o con **filtri di riparazione**, oppure con operatori dedicati (per il TSP: PMX, OX, CX, ERX, greedy crossover…).
+    - **Algoritmi genetici** (Holland, 1975) = metaeuristiche **di popolazione** ispirate all'evoluzione. Una **popolazione** di soluzioni (**cromosomi**, stringhe di **geni**) evolve per **generazioni** con: **selezione** dei genitori (in base alla **fitness**), **crossover** (ricombinazione), **mutazione** (diversificazione), **ricambio generazionale**.
+    - Sono *weak methods*: servono pochissime conoscenze sul problema (basta saper valutare una soluzione).
+    - Il punto delicato è la **rappresentazione**: crossover e mutazione possono creare figli **non ammissibili**. Rimedi: **penalità** nella fitness, **filtri di riparazione**, oppure operatori fatti apposta (per il TSP: PMX, OX, CX, ERX, greedy crossover…).
 
 *Lezioni 17 e 19 — mer 28/10 e mar 3/11/2026*
 
