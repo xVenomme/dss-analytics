@@ -21,6 +21,8 @@ P=(X,\Omega,F,f,D,\Pi),\qquad f:X\times\Omega\to F
 | Situazione | Vincoli |
 |---|---|
 | costo fisso | \(x\le M y\), obiettivo \(+f y\) |
+| semicontinua (\(x=0\) oppure \(N_{min}\le x\le N_{max}\)) | \(N_{min}\,y\le x\le N_{max}\,y\) |
+| valore assoluto \(\min\lvert f(x)\rvert\) | \(\min t\), \(t\ge f(x)\), \(t\ge -f(x)\) |
 | o l'uno o l'altro | \(g_1(x)\le b_1+My,\ g_2(x)\le b_2+M(1-y)\) |
 | almeno \(k\) di \(n\) | \(g_i(x)\le b_i+M(1-z_i),\ \sum_i z_i\ge k\) |
 | se \(y_1\) allora \(y_2\) | \(y_1\le y_2\) |
@@ -45,6 +47,7 @@ P=(X,\Omega,F,f,D,\Pi),\qquad f:X\times\Omega\to F
 
 - **DFJ**: \(\sum_{i\in S}\sum_{j\notin S}x_{ij}\ge1\ \ \forall S\subset V,\ S\ne\emptyset\) (oppure \(\sum_{i,j\in S}x_{ij}\le|S|-1\))
 - **MTZ**: \(u_i-u_j+n\,x_{ij}\le n-1\ \ \forall i,j\ne1,\ i\ne j\), \(\ 1\le u_i\le n-1\)
+- **Flow shop a 2 macchine senza buffer** come TSP: \(c_{ij}=\max\{0,\ b_i-a_j\}\)
 
 ## Garanzie di approssimazione
 
@@ -93,6 +96,8 @@ A\ c\text{-competitivo}\iff A(\sigma)\le c\cdot OPT(\sigma)+\alpha\quad\forall\s
 ## Euristiche e ricerca locale
 
 - **Savings**: \(s_{ij}=c_{0i}+c_{0j}-c_{ij}\)
+- **Knapsack greedy**: ordino per \(p_i/w_i\) decrescente; prendendo il migliore tra greedy e oggetto di profitto massimo ho garanzia **1/2**
+- **Garanzie TSP metrico**: doppio albero \(\le 2\), Christofides \(\le 3/2\)
 - **2-opt**: si tolgono \((a,b)\) e \((c,d)\), si aggiungono \((a,c)\) e \((b,d)\): \(\Delta=c_{ac}+c_{bd}-c_{ab}-c_{cd}\). Si migliora se \(\Delta<0\).
 - **Gap**: \(100\cdot(z_H-z^*)/z^*\)
 

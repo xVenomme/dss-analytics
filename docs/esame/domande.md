@@ -94,6 +94,33 @@
 
     → [pagina 8](../teoria/modelli/08-localizzazione.md)
 
+??? exam "11b. Che cos'è un linguaggio di modellazione algebrica (es. AMPL)? Perché si separano modello e dati?"
+    È un linguaggio in cui scrivo il modello quasi come sulla carta (insiemi, parametri, variabili, obiettivo, vincoli). Il generatore lo traduce nel formato del **solutore** (CPLEX, Gurobi, MINOS…).
+
+    - **Modello** (`.mod`) e **dati** (`.dat`) stanno in file diversi → stesso modello, istanze diverse, senza toccare le formule.
+    - Il solutore è intercambiabile: scelgo quello adatto (PL, PLI, non lineare).
+    - Occhio ai solutori non lineari: partono da un punto iniziale e trovano un ottimo **locale**. Esempio silos: MINOS partendo da 0 si ferma subito a volume 0; con `let x:=1; let y:=1;` trova la soluzione buona.
+
+    → [pagina 6](../teoria/modelli/06-solutori.md)
+
+??? exam "11c. Descrivi il caso della catena del freddo (Sagit): cosa si decide e come è fatto il modello."
+    Distribuzione di gelati e surgelati (4 commodity = prodotto × canale) dai nodi di produzione (sourcing) ai centri primari (**CPD**, che esistono già) e da lì ai centri secondari (**CSD**), rispettando la catena del freddo.
+
+    - **Decisioni**: a quale CPD assegnare ogni CSD (\(x_{jh}\) binarie), quanto spedire dal sourcing ai CPD e tra CPD, quanta scorta tenere in ogni CPD mese per mese (continue).
+    - **Vincoli**: bilancio delle scorte (scorta di oggi = scorta di ieri + arrivi − consegne − invii ad altri CPD), capacità dei CPD (effettiva ≈ 80% della nominale), produzione smaltita per intero, ogni CSD servito da **un solo** CPD.
+    - **Obiettivo**: minimizzare stoccaggio + movimentazione + trasporto.
+    - È un **MIP** capacitato, multi-periodo (12 mesi), multi-commodity. Aggregando (un CSD per provincia) si scende a 3.816 variabili (≈ 10% binarie) e 954 vincoli; senza aggregare sarebbero circa 21.000 variabili.
+
+    → [pagina 8](../teoria/modelli/08-localizzazione.md)
+
+??? exam "11d. Turni delle guardie mediche (Bruni & Detti): variabili, vincoli principali, obiettivo."
+    - **Variabili**: \(x_{ij}\in\{0,1\}\) = il medico \(i\) copre il turno \(j\) (caso reale: 32 medici × 240 turni = 7.680 binarie); \(y_k, z_k\) = carico massimo del gruppo \(k\).
+    - **Vincoli**: copertura dei turni regolari (solo gruppi abilitati) e irregolari; **riposo** dopo ogni turno (finestra di \(\rho_1\) turni; con \(\rho_1\ge1\) si rispettano le 11 h della direttiva UE 2003/88); **weekend distanziati** (\(\rho_2\)); **indisponibilità** (ferie ecc.); carico massimo per alcune categorie; bilanciamento.
+    - **Obiettivo** (min-max): \(\min b_1\sum_k y_k+b_2\sum_k z_k\), con \(\sum_j x_{ij}\le y_k\) e \(\sum_j w_jx_{ij}\le z_k\) (turni indesiderati **pesati**) → carico il più uniforme possibile.
+    - Risultati: 4 mesi in pochi secondi, 24 mesi in circa 17 minuti; nel gruppo grande lo scarto tra il più e il meno carico passa da 5 turni a 1.
+
+    → [pagina 7](../teoria/modelli/07-sanita.md)
+
 ---
 
 ## Complessità e TSP
@@ -105,6 +132,26 @@
     - **NP-difficile**: almeno difficile quanto un NP-completo, ma non necessariamente in NP, come le versioni di ottimizzazione.
 
     Conseguenza: salvo P = NP non esistono algoritmi polinomiali per questi problemi. Si ricorre a metodi esatti enumerativi (branch-and-bound) per istanze piccole, ad algoritmi approssimati, a euristiche e metaeuristiche, o a casi particolari polinomiali. → [pagina 9](../teoria/complessita/09-complessita.md)
+
+??? exam "12b. Che cos'è una riduzione polinomiale? Come si dimostra che un problema è NP-completo?"
+    **Riduzione** \(A\le_p B\) = trasformo in tempo polinomiale ogni istanza di \(A\) in un'istanza di \(B\) con la stessa risposta (sì/no). Se so risolvere \(B\) in fretta, so risolvere anche \(A\) → \(B\) è "almeno difficile quanto" \(A\).
+
+    Per dimostrare che \(B\) è NP-completo:
+
+    1. faccio vedere che \(B\in NP\) (un certificato si verifica in tempo polinomiale);
+    2. prendo un problema \(A\) già noto NP-completo (SAT, 3-SAT, ciclo hamiltoniano…);
+    3. costruisco una riduzione polinomiale \(A\le_p B\).
+
+    Esempio: ciclo hamiltoniano ≤ TSP (decisionale): archi del grafo a costo 1, archi mancanti a costo 2, chiedo un giro di costo \(\le n\).
+
+??? exam "12c. Fai degli esempi di applicazioni del TSP."
+    - **Foratura di circuiti stampati (PCB)**: città = fori, distanza = tempo di spostamento della punta (metrica \(L_1\), \(L_2\) o \(L_\infty\) secondo come si muovono i motori).
+    - **Scheduling con tempi di setup** su una macchina: città = lavori, \(c_{ij}\) = setup per passare da \(i\) a \(j\).
+    - **Prelievo in magazzino** (order picking): città = posizioni da visitare.
+    - **Flow shop a 2 macchine senza buffer** (con un nodo fittizio): \(c_{ij}=\max\{0,\,b_i-a_j\}\).
+    - **Vehicle routing** (più veicoli con capacità), es. la challenge Amazon sulle rotte di consegna.
+
+    → [pagina 10](../teoria/complessita/10-tsp.md)
 
 ??? exam "13. Scrivi due formulazioni PLI del TSP e confrontale."
     Entrambe partono dall'**assegnamento** (un arco uscente e uno entrante per nodo) e aggiungono:
