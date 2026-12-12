@@ -14,19 +14,29 @@
 
 ## Dove si colloca
 
-**Descriptive** (cosa è successo) → **diagnostic** (perché) → **predictive** (cosa succederà) → **prescriptive** (cosa conviene fare): il valore per l'azienda cresce, così come la difficoltà.
+I gradini dell'analytics, dal più facile al più utile:
 
-**Predictive analytics**: area della statistica (e non solo: machine learning, deep learning, data mining) che estrae informazioni dai dati per prevedere tendenze ed eventi futuri.
+**Descriptive** (cosa è successo) → **diagnostic** (perché) → **predictive** (cosa succederà) → **prescriptive** (cosa mi conviene fare).
+Salendo cresce il valore per l'azienda, ma anche la difficoltà.
 
-- apprende dai **casi passati con esito noto** le relazioni tra variabili → applica il modello ai **casi nuovi con esito ignoto**;
-- rispetto al *forecasting* classico lavora a **grana fine**;
-- l'accuratezza dipende dalla **qualità dei dati** e delle ipotesi.
+**Predictive analytics** = area della statistica (e non solo: machine learning, deep learning, data mining) che tira fuori dai dati informazioni per prevedere tendenze ed eventi futuri.
 
-**Perché oggi**: più dati (sensori, transazioni, log, immagini; strumenti come Hadoop e Spark) e più concorrenza (prevedere prima degli altri; es. **manutenzione predittiva** offerta da chi produce macchinari).
+- impara dai **casi passati con esito noto** le relazioni tra variabili → applica il modello ai **casi nuovi con esito ignoto**;
+- rispetto al *forecasting* classico lavora a **grana fine** (un cliente, un prodotto, una transazione alla volta);
+- quanto è precisa dipende dalla **qualità dei dati** e delle ipotesi.
 
-**Esempi**: **churn analysis** (quali clienti passeranno alla concorrenza → offerte mirate), **rilevazione di anomalie** (frodi con carte di credito, assicurative), **cross/up-selling** (quali clienti compreranno un prodotto).
+**Perché adesso**:
 
-??? example "Esempio guida: churn di un operatore telefonico"
+- più dati (sensori, transazioni, log, immagini; strumenti come Hadoop e Spark);
+- più concorrenza: chi prevede prima vince (es. **manutenzione predittiva** offerta da chi produce i macchinari).
+
+**Esempi tipici**:
+
+- **churn analysis**: quali clienti passeranno alla concorrenza → offerte mirate;
+- **rilevazione di anomalie**: frodi con carte di credito, frodi assicurative;
+- **cross/up-selling**: quali clienti compreranno un certo prodotto.
+
+??? example "Esempio guida: churn di un operatore telefonico (esempio mio)"
     | Cliente | A | B | C | D | E |
     |---|---|---|---|---|---|
     | mesi di contratto | 30 | 5 | 22 | 9 | 3 |
@@ -34,13 +44,14 @@
     | spesa mensile (€) | 50 | 25 | 55 | 35 | 30 |
     | abbandona? | no | **sì** | no | **sì** | **?** |
 
-    A–D sono clienti passati (esito noto); E è nuovo: vogliamo prevedere se abbandonerà. Nella realtà si usano decine di attributi per cliente.
+    A–D sono clienti passati (esito noto); E è nuovo e voglio prevedere se se ne andrà. Nella realtà ogni cliente ha decine di attributi.
 
 ---
 
 ## CRISP-DM
 
-**CR**oss **I**ndustry **S**tandard **P**rocess for **D**ata **M**ining: modello di processo proposto a fine anni '90 da un consorzio di aziende, oggi il riferimento più diffuso. È **iterativo**: dai risultati si torna spesso alle fasi precedenti.
+**CR**oss **I**ndustry **S**tandard **P**rocess for **D**ata **M**ining = modello di processo proposto a fine anni '90 da un consorzio di aziende; oggi è il riferimento più usato.
+Occhio: è **iterativo**, dai risultati si torna spesso indietro.
 
 ```mermaid
 flowchart LR
@@ -52,33 +63,40 @@ flowchart LR
   EV -.-> BU
 ```
 
-| Fase | Contenuto | Nell'esempio del churn |
+| Fase | Cosa si fa | Nell'esempio del churn |
 |---|---|---|
-| **1. Business understanding** | l'obiettivo è risolvere un **problema aziendale**, non costruire un modello: obiettivi, requisiti, risorse, vincoli, rischi, **criteri di successo** | ridurre gli abbandoni di una certa % con un budget fisso per le offerte |
-| **2. Data understanding** | fonti, tipi di dati, esplorazione (distribuzioni, correlazioni), **qualità** (mancanti, errori) | anagrafica, contratti, fatture, chiamate all'assistenza, storico degli abbandoni |
-| **3. Data preparation** | pulizia, integrazione, riduzione, trasformazione; di solito la fase **più lunga** | unire le tabelle per cliente, contare i reclami, gestire le fatture mancanti |
-| **4. Modeling** | scegliere e addestrare tecniche (alberi, regressione, SVM, reti neurali…), regolare i parametri, confrontare | albero di classificazione e altri modelli |
-| **5. Evaluation** | prestazioni su dati **mai visti**, niente over/underfitting, obiettivi di business raggiunti? | trova davvero chi abbandona? quanti fedeli segnala per errore? |
-| **6. Deployment** | integrazione nei processi, **monitoraggio** (i dati cambiano), manutenzione (riaddestramento), documentazione | ogni mese si stima il rischio di ogni cliente; **chi contattare con budget limitato è già un problema di ottimizzazione** |
+| **1. Business understanding** | lo scopo è risolvere un **problema aziendale**, non fare un modello: obiettivi, requisiti, risorse, vincoli, rischi, **criteri di successo** | ridurre gli abbandoni di una certa % con un budget fisso per le offerte |
+| **2. Data understanding** | fonti, tipi di dati, esplorazione (distribuzioni, correlazioni), **qualità** (dati mancanti, errori) | anagrafica, contratti, fatture, chiamate all'assistenza, storico degli abbandoni |
+| **3. Data preparation** | pulizia, integrazione, riduzione, trasformazione; di solito è la fase **più lunga** | unire le tabelle per cliente, contare i reclami, gestire le fatture mancanti |
+| **4. Modeling** | scegliere e addestrare le tecniche (alberi, regressione, SVM, reti neurali…), regolare i parametri, confrontare | albero di classificazione e altri modelli |
+| **5. Evaluation** | prestazioni su dati **mai visti**, niente over/underfitting, obiettivi di business raggiunti? | trova davvero chi se ne va? quanti clienti fedeli segnala per sbaglio? |
+| **6. Deployment** | metterlo nei processi, **monitorarlo** (i dati cambiano), manutenzione (riaddestrare), documentazione | ogni mese stimo il rischio di ogni cliente; **chi contattare con un budget limitato è già un problema di ottimizzazione** |
 
-**Perché usarlo**: standardizzazione, riduzione del rischio, allineamento con il business, flessibilità, linguaggio comune analisti–manager, documentazione.
+**Perché usarlo**: standardizza, riduce il rischio, tiene il lavoro allineato al business, è flessibile, dà un linguaggio comune ad analisti e manager, obbliga a documentare.
 
 ---
 
 ## Machine learning: l'essenziale
 
-Costruisce un modello **da esempi** (descritti da **attributi**) invece che da regole scritte a mano.
+Machine learning = costruisco un modello **a partire da esempi** (descritti da **attributi**) invece che da regole scritte a mano.
 
-- **Supervisionato**: ogni esempio ha un'**etichetta** nota da imparare a prevedere.
-- **Non supervisionato**: niente etichette; si cercano gruppi o strutture.
-- **Classificazione**: output = **classe** (abbandona sì/no, specie di un fiore). **Regressione**: output = **numero reale** (minuti per evadere un ordine, vendite del prossimo mese).
+- **Supervisionato**: ogni esempio ha un'**etichetta** nota, che il modello deve imparare a prevedere.
+- **Non supervisionato**: niente etichette; cerco gruppi o strutture nei dati.
+- **Classificazione**: output = **classe** (abbandona sì/no, specie di un fiore).
+- **Regressione**: output = **numero reale** (minuti per evadere un ordine, vendite del mese prossimo).
 
 ### Il problema di classificazione
 
-Training set \(D=\{(x_i,y_i): i=1,\dots,n\}\), con \(x_i\in\mathbb R^p\) (valori dei \(p\) attributi) e \(y_i\in\mathcal Y\) (insieme finito di classi). Si cerca \(f:\mathbb R^p\to\mathcal Y\) che approssimi la relazione tra \(x\) e \(y\). Binaria se \(\mathcal Y=\{-1,+1\}\), altrimenti multiclasse.
+- **Training set** \(D=\{(x_i,y_i): i=1,\dots,n\}\), con \(x_i\in\mathbb R^p\) = valori dei \(p\) attributi e \(y_i\in\mathcal Y\) = classe (insieme finito).
+- Cerco una funzione \(f:\mathbb R^p\to\mathcal Y\) che approssimi il legame tra \(x\) e \(y\).
+- **Binaria** se \(\mathcal Y=\{-1,+1\}\), altrimenti **multiclasse**.
+
 Nell'esempio: \(x_B=(5,4,25)\), \(y_B=+1\) (abbandona).
 
-Due fasi: **training** (si costruisce il modello sul training set) e **test** (si stima l'accuratezza su istanze non usate); se va bene, si usa su istanze nuove.
+Due fasi:
+
+1. **training**: costruisco il modello sul training set;
+2. **test**: stimo quanto è preciso su istanze che non ho usato. Se va bene, lo uso sui casi nuovi.
 
 Tecniche: alberi di decisione e random forest, **Support Vector Machines**, reti neurali, metodi a regole, Naive Bayes…
 
@@ -86,52 +104,61 @@ Tecniche: alberi di decisione e random forest, **Support Vector Machines**, reti
 
 ## Alberi di classificazione
 
-Struttura simile a un flow-chart:
+Somigliano a un diagramma di flusso:
 
-- **nodo interno**: test su un attributo (es. "mesi < 15?");
-- **ramo**: esito del test;
-- **foglia**: classe (o distribuzione di probabilità delle classi).
+- **nodo interno** = un test su un attributo (es. "mesi < 15?");
+- **ramo** = l'esito del test;
+- **foglia** = la classe (o la probabilità di ogni classe).
 
-Per classificare un nuovo dato si parte dalla radice e si seguono i test fino a una foglia. Ogni cammino radice–foglia è una regola **"se… allora…"**: il percorso è anche la **spiegazione** della decisione → alberi **interpretabili**.
+Per classificare un dato nuovo parto dalla radice e seguo i test fino a una foglia.
+Ogni cammino radice–foglia è una regola **"se… allora…"** → il percorso è anche la **spiegazione** della decisione → gli alberi sono **interpretabili**.
 
 ??? example "Un albero per l'esempio"
-    Radice: "mesi di contratto < 15?" → sì: **abbandona**; no: **resta**. Classifica correttamente A–D. Il cliente E (3 mesi) va a sinistra → **abbandona**.
+    Radice: "mesi di contratto < 15?" → sì: **abbandona**; no: **resta**. Classifica bene A–D. Il cliente E (3 mesi) va a sinistra → **abbandona**.
 
 ### CART (Breiman, Friedman, Olshen, Stone, 1984)
 
 Costruisce l'albero **dall'alto, un nodo alla volta**:
 
-1. considera tutte le domande "attributo < soglia?";
+1. prova tutte le domande "attributo < soglia?";
 2. per ognuna divide i dati in due gruppi e misura quanto sono **mescolati**;
 3. sceglie la domanda che dà i gruppi più **puri**;
-4. ripete su ciascun gruppo;
+4. ripete su ognuno dei due gruppi;
 5. si ferma quando i gruppi sono puri o troppo piccoli.
 
-**Indice di Gini** di un gruppo: \(G=1-\sum_k p_k^2\) (0 se puro, 0.5 se metà e metà con due classi); una divisione si valuta con la media dei Gini dei due gruppi pesata per le numerosità.
+**Indice di Gini** di un gruppo:
+
+\[
+G=1-\sum_k p_k^2
+\]
+
+(\(p_k\) = frazione del gruppo nella classe \(k\)). Vale 0 se il gruppo è puro, 0.5 se è metà e metà con due classi. Una divisione la valuto con la media dei Gini dei due gruppi, pesata per quanti elementi hanno.
 
 ??? example "CART sull'esempio"
-    Clienti ordinati per mesi: B (5, sì), D (9, sì), C (22, no), A (30, no).
+    Clienti in ordine di mesi: B (5, sì), D (9, sì), C (22, no), A (30, no).
 
-    - "mesi < 15?": {B, D} e {A, C} → entrambi **puri**, Gini pesato 0, 0 errori.
+    - "mesi < 15?": {B, D} e {A, C} → tutti e due **puri**, Gini pesato 0, 0 errori.
     - "mesi < 25?": {B, D, C} (2 sì, 1 no) → \(G=1-(2/3)^2-(1/3)^2=4/9\); {A} puro → Gini pesato \(\frac34\cdot\frac49=\frac13\), 1 errore.
 
     CART sceglie "mesi < 15?".
 
 !!! warning "CART è greedy"
-    Sceglie la domanda migliore **per il nodo corrente** e non torna indietro: una domanda che separa bene ora può costringere a un albero peggiore più in basso (come il nearest neighbour nel TSP). Per evitare alberi troppo grandi si fa **potatura** (*pruning*). Trovare l'albero ottimo è **NP-hard**.
+    Sceglie la domanda migliore **per il nodo in cui si trova** e non torna mai indietro. Una domanda che separa bene adesso può costringere a un albero peggiore più in basso (come il nearest neighbour nel TSP).
+    Per evitare alberi troppo grandi si fa **potatura** (*pruning*). Trovare l'albero ottimo è **NP-hard**.
 
 ---
 
 ## Valutare un classificatore
 
-**Overfitting**: modello troppo complesso che impara anche il **rumore** (pochi errori sul training, molti su dati nuovi). **Underfitting**: modello troppo semplice, sbaglia anche sul training.
+- **Overfitting** = modello troppo complesso, impara anche il **rumore**: pochi errori sul training, tanti su dati nuovi.
+- **Underfitting** = modello troppo semplice: sbaglia già sul training.
 
-Un modello **non si valuta sui dati con cui è stato costruito**:
+Regola d'oro: un modello **non si valuta sui dati con cui l'ho costruito**.
 
 - **training/test split** (es. 70/30), a volte con un **validation set** per scegliere i parametri;
-- **k-fold cross validation**: \(k\) parti, a turno una fa da test e le altre da training; si fa la media.
+- **k-fold cross validation**: divido i dati in \(k\) parti; a turno una fa da test e le altre da training; faccio la media.
 
-**Matrice di confusione** (binaria; positivo = l'evento da scoprire):
+**Matrice di confusione** (caso binario; positivo = l'evento che voglio scoprire):
 
 | | positivo reale | negativo reale |
 |---|---|---|
@@ -139,13 +166,16 @@ Un modello **non si valuta sui dati con cui è stato costruito**:
 | **previsto negativo** | FN (falsi negativi) | VN (veri negativi) |
 
 - **Accuratezza** \(=(VP+VN)/\text{totale}\);
-- **TPR** (sensibilità, *recall*) \(=VP/(VP+FN)\): quanti positivi reali trova;
-- **TNR** (specificità) \(=VN/(VN+FP)\): quanti negativi reali riconosce.
+- **TPR** (sensibilità, *recall*) \(=VP/(VP+FN)\) → quanti positivi veri trova;
+- **TNR** (specificità) \(=VN/(VN+FP)\) → quanti negativi veri riconosce.
 
 ??? example "Quando l'accuratezza inganna"
-    Test set: 2000 clienti, 200 abbandonano. Il modello: VP = 140, FN = 60, FP = 100, VN = 1700.
-    Accuratezza = (140 + 1700)/2000 = **92%**; ma un modello che risponde sempre "resta" ottiene **90%** senza trovare nessun abbandono!
-    TPR = 140/200 = **70%**, TNR = 1700/1800 ≈ **94%**. Con classi sbilanciate servono TPR e TNR.
+    Test set: 2000 clienti, 200 se ne vanno. Il modello: VP = 140, FN = 60, FP = 100, VN = 1700.
+
+    - Accuratezza = (140 + 1700)/2000 = **92%**. Sembra ottimo… ma un modello che risponde sempre "resta" fa **90%** senza trovare nessun abbandono!
+    - TPR = 140/200 = **70%**, TNR = 1700/1800 ≈ **94%**.
+
+    Da ricordare: con classi sbilanciate servono TPR e TNR, non solo l'accuratezza.
 
 ---
 
@@ -157,28 +187,28 @@ Costruire un classificatore è un problema di ottimizzazione:
 \min_{f\in\mathcal F}\ \text{errori}(f)+\lambda\cdot\text{complessità}(f)
 \]
 
-- \(\mathcal F\): modelli ammessi (es. alberi di profondità ≤ \(D\));
+- \(\mathcal F\): i modelli che ammetto (es. alberi di profondità ≤ \(D\));
 - errori: istanze del training set classificate male;
 - complessità: penalità contro l'overfitting (per un albero: numero di split);
-- \(\lambda\ge0\): più è grande, più il modello è semplice.
+- \(\lambda\ge0\): più è grande, più il modello viene semplice.
 
-**Bertsimas e Dunn (2017)**: l'albero si costruisce con un modello di **ottimizzazione intera mista**, scegliendo **tutti gli split insieme** → [alberi di classificazione ottimi](25-alberi-ottimi.md).
+**Bertsimas e Dunn (2017)**: costruiscono l'albero con un modello di **ottimizzazione intera mista**, scegliendo **tutti gli split insieme** → [alberi di classificazione ottimi](25-alberi-ottimi.md).
 
 ---
 
 ## Verifica
 
 ??? exam "Che cos'è la predictive analytics e come si colloca rispetto a descriptive e prescriptive?"
-    Estrae dai dati storici relazioni tra variabili per prevedere eventi futuri su casi nuovi (a grana fine). Viene dopo descriptive/diagnostic e prima della prescriptive, che usa le previsioni per decidere (spesso con ottimizzazione).
+    Impara dai dati storici le relazioni tra variabili per prevedere eventi futuri sui casi nuovi (a grana fine). Viene dopo descriptive/diagnostic e prima della prescriptive, che usa le previsioni per decidere (spesso con l'ottimizzazione).
 
 ??? exam "Descrivi le sei fasi di CRISP-DM."
-    Business understanding (obiettivi e criteri di successo di business), data understanding (fonti, esplorazione, qualità), data preparation (pulizia, integrazione, riduzione, trasformazione), modeling (scelta e addestramento dei modelli), evaluation (prestazioni su dati nuovi e obiettivi di business), deployment (integrazione, monitoraggio, manutenzione). Processo iterativo.
+    Business understanding (obiettivi e criteri di successo di business), data understanding (fonti, esplorazione, qualità), data preparation (pulizia, integrazione, riduzione, trasformazione), modeling (scelta e addestramento dei modelli), evaluation (prestazioni su dati nuovi e obiettivi di business), deployment (messa in uso, monitoraggio, manutenzione). È un processo iterativo.
 
 ??? exam "Come funziona CART e perché non trova l'albero ottimo?"
-    Costruisce l'albero top-down scegliendo a ogni nodo lo split che massimizza la purezza (minimo indice di Gini), poi ricorsivamente sui figli, con potatura finale. È greedy: non riconsidera le scelte fatte e uno split localmente buono può portare a un albero globalmente peggiore. Trovare l'albero ottimo è NP-hard.
+    Costruisce l'albero dall'alto: a ogni nodo sceglie lo split che rende i gruppi più puri (minimo indice di Gini), poi ripete sui figli, e alla fine pota. È greedy: non riconsidera le scelte fatte, e uno split buono localmente può portare a un albero peggiore nel complesso. Trovare l'albero ottimo è NP-hard.
 
 ??? exam "Come si valuta un classificatore? Perché l'accuratezza può non bastare?"
-    Su dati non usati per l'addestramento (test set, cross validation), con la matrice di confusione e le metriche accuratezza, TPR, TNR. Con classi sbilanciate un classificatore banale che predice sempre la classe maggioritaria ha accuratezza alta ma TPR nullo.
+    Su dati non usati per l'addestramento (test set, cross validation), con la matrice di confusione e le misure accuratezza, TPR, TNR. Con classi sbilanciate un classificatore banale che dice sempre la classe più frequente ha accuratezza alta ma TPR zero.
 
 ??? exam "Che cosa sono overfitting e underfitting?"
-    Overfitting: il modello è troppo complesso e si adatta anche al rumore del training set, generalizzando male. Underfitting: è troppo semplice e sbaglia anche sul training set. Si controllano con test set, cross validation e penalità sulla complessità.
+    Overfitting: modello troppo complesso che si adatta anche al rumore del training set e generalizza male. Underfitting: modello troppo semplice che sbaglia anche sul training set. Si tengono sotto controllo con test set, cross validation e penalità sulla complessità.
