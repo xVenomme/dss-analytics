@@ -1,6 +1,6 @@
 # Piano di studio fino al 14/12
 
-<div class="countdown" data-date="2026-12-14T18:00:00+01:00" data-label="Prova intermedia · lun 14/12 ore 18"></div>
+<div class="countdown" data-picker="1"></div>
 
 <div class="study-progress"></div>
 

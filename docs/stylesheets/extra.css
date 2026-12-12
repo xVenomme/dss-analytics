@@ -13,6 +13,16 @@
 .countdown .cd-label { width: 100%; font-weight: 700; font-size: .8rem; letter-spacing: .02em; text-transform: uppercase; opacity: .9; }
 .countdown .cd-num { font-size: 2rem; font-weight: 800; line-height: 1; }
 .countdown .cd-unit { font-size: .75rem; margin-right: .8rem; opacity: .85; }
+.countdown[data-picker] { display: block; }
+.countdown .cd-out { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .6rem; }
+.countdown .cd-choices { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+.countdown .cd-choice {
+  font: inherit; font-size: .72rem; font-weight: 600; cursor: pointer;
+  padding: .25rem .7rem; border-radius: 1rem;
+  border: 1px solid currentColor; background: transparent; color: inherit; opacity: .8;
+}
+.countdown .cd-choice:hover { opacity: 1; }
+.countdown .cd-choice.is-active { background: var(--md-primary-bg-color); color: var(--md-primary-fg-color); opacity: 1; }
 
 /* ---------- Progress bar ---------- */
 .study-progress { margin: 1rem 0 1.5rem; }

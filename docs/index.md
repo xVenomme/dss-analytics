@@ -7,10 +7,10 @@ hide:
 
 Appunti **rielaborati** per l'esame di **Decision Support Systems and Analytics** (Laurea Magistrale, a.a. 2026/27): teoria, esempi svolti, domande d'esame con risposta, quiz, flashcard e formulario.
 
-<div class="countdown" data-date="2026-12-14T18:00:00+01:00" data-label="Prova intermedia · lun 14/12/2026 ore 18 · aula N11"></div>
+<div class="countdown" data-picker="1"></div>
 
 !!! info "L'esame in due righe"
-    **Prova scritta** con domande prevalentemente **aperte** su tutto il programma, più una **tesina** (teorica o implementativa), le cui modalità sono state presentate a lezione il 9/12 (vedi [Tesine](esame/tesine.md)). Il **laboratorio** si valuta a parte, con un **progetto** e una presentazione finale. Dettagli: [Esame](esame/index.md).
+    **Prova scritta** con domande prevalentemente **aperte** su tutto il programma, più una **tesina** (teorica o implementativa), le cui modalità sono state presentate a lezione il 9/12 (vedi [Tesine](esame/tesine.md)). Il **laboratorio** si valuta a parte, con un **progetto** e una presentazione finale. Appelli: mer **10/2/2027** o mer **24/2/2027**; nel countdown scegli la tua data. Dettagli: [Esame](esame/index.md).
 
 ## Teoria: tutti gli argomenti
 

@@ -1,9 +1,10 @@
 # L'esame
 
-<div class="countdown" data-date="2026-12-14T18:00:00+01:00" data-label="Prova intermedia · lun 14/12/2026 ore 18 · aula N11"></div>
+<div class="countdown" data-picker="1"></div>
 
 !!! info "Formato"
     - **Prova scritta** con domande prevalentemente **aperte** sul programma svolto (prova intermedia: lun 14/12/2026 ore 18, aula N11).
+    - **Appelli d'esame**: mer **10/2/2027** oppure mer **24/2/2027**, a scelta. Nel countdown qui sopra scegli la data che ti interessa: la scelta resta salvata.
     - **Tesina** teorica o implementativa: modalità presentate a lezione il 9/12, vedi [Tesine](tesine.md).
     - Il **laboratorio** si valuta a parte, con un progetto e una presentazione: vedi [Laboratorio](../laboratorio/index.md).
 

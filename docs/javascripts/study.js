@@ -42,28 +42,78 @@
   }
 
   /* ---------- Countdown ---------- */
+  /* Date d'esame tra cui scegliere (la scelta resta salvata nel browser). */
+  var EXAM_DATES = [
+    { id: "intermedia", short: "Prova intermedia · 14/12", date: "2026-12-14T18:00:00+01:00",
+      label: "Prova intermedia · lun 14/12/2026 ore 18 · aula N11" },
+    { id: "feb10", short: "Esame · 10/2", date: "2027-02-10T00:00:00+01:00",
+      label: "Esame · mer 10/2/2027 (orario e aula da confermare)" },
+    { id: "feb24", short: "Esame · 24/2", date: "2027-02-24T00:00:00+01:00",
+      label: "Esame · mer 24/2/2027 (orario e aula da confermare)" }
+  ];
+
+  function defaultExam() {
+    var saved = store("countdown");
+    var found = EXAM_DATES.filter(function (x) { return x.id === saved; })[0];
+    if (found) return found;
+    var now = new Date();
+    return EXAM_DATES.filter(function (x) { return new Date(x.date) > now; })[0] || EXAM_DATES[EXAM_DATES.length - 1];
+  }
+
+  function renderCountdown(box, target, label) {
+    var out = box.querySelector(".cd-out") || box;
+    var diff = target - new Date();
+    if (diff <= 0) {
+      out.innerHTML = '<span class="cd-label">' + label + "</span><span>È oggi o è già passata.</span>";
+      return;
+    }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    out.innerHTML =
+      '<span class="cd-label">' + label + "</span>" +
+      '<span class="cd-num">' + d + '</span><span class="cd-unit">giorni</span>' +
+      '<span class="cd-num">' + h + '</span><span class="cd-unit">ore</span>' +
+      '<span class="cd-num">' + m + '</span><span class="cd-unit">minuti</span>';
+  }
+
   function initCountdowns() {
+    /* countdown fisso: data-date + data-label */
     document.querySelectorAll(".countdown[data-date]").forEach(function (box) {
       var target = new Date(box.getAttribute("data-date"));
       var label = box.getAttribute("data-label") || "";
-      function tick() {
-        var diff = target - new Date();
-        if (diff <= 0) {
-          box.innerHTML = "<strong>" + label + "</strong>: è oggi o è già passata.";
-          return;
-        }
-        var d = Math.floor(diff / 86400000);
-        var h = Math.floor((diff % 86400000) / 3600000);
-        var m = Math.floor((diff % 3600000) / 60000);
-        box.innerHTML =
-          '<span class="cd-label">' + label + "</span>" +
-          '<span class="cd-num">' + d + '</span><span class="cd-unit">giorni</span>' +
-          '<span class="cd-num">' + h + '</span><span class="cd-unit">ore</span>' +
-          '<span class="cd-num">' + m + '</span><span class="cd-unit">minuti</span>';
-      }
-      tick();
-      setInterval(tick, 30000);
+      renderCountdown(box, target, label);
+      setInterval(function () { renderCountdown(box, target, label); }, 30000);
     });
+
+    /* countdown a scelta: data-picker */
+    var pickers = document.querySelectorAll(".countdown[data-picker]");
+    if (!pickers.length) return;
+    var current = defaultExam();
+    function refreshAll() {
+      pickers.forEach(function (box) {
+        box.querySelectorAll(".cd-choice").forEach(function (b) {
+          var on = b.getAttribute("data-id") === current.id;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        renderCountdown(box, new Date(current.date), current.label);
+      });
+    }
+    pickers.forEach(function (box) {
+      box.innerHTML = "";
+      var choices = el("div", { class: "cd-choices", role: "group", "aria-label": "Scegli la data d'esame" });
+      EXAM_DATES.forEach(function (x) {
+        choices.appendChild(el("button", {
+          type: "button", class: "cd-choice", "data-id": x.id, text: x.short,
+          onclick: function () { current = x; store("countdown", x.id); refreshAll(); }
+        }));
+      });
+      box.appendChild(choices);
+      box.appendChild(el("div", { class: "cd-out" }));
+    });
+    refreshAll();
+    setInterval(refreshAll, 30000);
   }
 
   /* ---------- Checklist persistenti ---------- */

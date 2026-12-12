@@ -2,7 +2,7 @@
 
 Le lezioni in aula si tengono martedì, mercoledì e venerdì. **Dal 6/11/2026 il venerdì è dedicato al laboratorio** (calendario separato).
 
-<div class="countdown" data-date="2026-12-14T18:00:00+01:00" data-label="Prova intermedia · lun 14/12 ore 18 · aula N11"></div>
+<div class="countdown" data-picker="1"></div>
 
 | # | Data | Argomenti | Pagina |
 |---|---|---|---|
@@ -35,5 +35,7 @@ Le lezioni in aula si tengono martedì, mercoledì e venerdì. **Dal 6/11/2026 i
 | 27 | mer 9/12, ore 8 | Approssimazione. Algoritmi online. Caso reale: DSS per i trapianti d'organo | [26](teoria/analytics/26-approssimazione-online.md), [27](teoria/analytics/27-caso-trapianti.md) |
 | 28 | mer 9/12, ore 12, aula N8 | Data analytics, prescriptive analytics e ottimizzazione. **Modalità d'esame e tesine** | [28](teoria/analytics/28-conclusioni.md), [Tesine](esame/tesine.md) |
 | 29 | **lun 14/12, ore 18, aula N11** | **Prova intermedia** | [Esame](esame/index.md) |
+
+**Appelli d'esame**: mercoledì **10/2/2027** oppure mercoledì **24/2/2027** (orario e aula da confermare).
 
 Le date per l'assegnazione delle tesine teoriche e implementative saranno comunicate più avanti.
