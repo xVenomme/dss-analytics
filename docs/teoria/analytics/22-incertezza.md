@@ -66,7 +66,7 @@ Trucco: sostituisco \(f(x,\omega)\) con una funzione \(\varphi(x)\) che dipende 
 | **caso peggiore** (Wald, pessimismo) | \(\varphi(x)=\max_\omega f(x,\omega)\) | il futuro sceglierà lo scenario peggiore per me |
 | **caso ottimo** (ottimismo) | \(\varphi(x)=\min_\omega f(x,\omega)\) | andrà tutto bene |
 | **Hurwicz** | \(\varphi(x)=\alpha\max_\omega f+(1-\alpha)\min_\omega f\) | via di mezzo; \(\alpha\in[0,1]\) = **coefficiente di pessimismo** |
-| **equiprobabilità** (Laplace) | \(\varphi(x)=\frac{1}{|\Omega|}\sum_\omega f(x,\omega)\) | tutti gli scenari pesano uguale |
+| **equiprobabilità** (Laplace) | \(\varphi(x)=\frac{1}{\lvert \Omega\rvert }\sum_\omega f(x,\omega)\) | tutti gli scenari pesano uguale |
 | **rammarico** (Savage, *regret*) | \(\rho(x,\omega)=f(x,\omega)-f(x^*(\omega),\omega)\); \(\varphi(x)=\max_\omega\rho(x,\omega)\) | minimizzo il rimpianto massimo rispetto alla scelta giusta "col senno di poi" |
 | **eccedenze** (*surplus*) | \(\sigma(x,\omega)=f(\hat x(\omega),\omega)-f(x,\omega)\) con \(\hat x\) alternativa **pessima** in \(\omega\); **massimizzo** \(\min_\omega\sigma\) | massimizzo il guadagno minimo rispetto alla scelta peggiore |
 
@@ -94,6 +94,35 @@ Come ho fatto i conti:
     - si incrociano in \(\alpha=1/3\) (\(x_3=x_4\)) e \(\alpha=2/3\) (\(x_4=x_2\)).
 
     Quindi \(\alpha\in[0,1/3]\) → \(x_3\) (come l'ottimismo); \([1/3,2/3]\) → \(x_4\); \([2/3,1]\) → \(x_2\) (come il pessimismo).
+
+--8<-- "fig/hurwicz.svg"
+
+### Esercizio classico: installare o no un dispositivo di sicurezza?
+
+*(stessa struttura dell'esercizio lasciato da completare nelle slide, numeri miei)* Un'azienda può installare su un prodotto un dispositivo che costa \(K=2000\) €.
+
+- \(x_1\) = **installo**: pago \(K\) in ogni caso;
+- \(x_2\) = **non installo**: se non succede niente non pago nulla; se c'è un incidente pago il danno \(C\) **più** l'installazione \(K\).
+
+| costi | \(\omega_1\): nessun incidente | \(\omega_2\): incidente |
+|---|---|---|
+| \(x_1\) installo | \(K\) | \(K\) |
+| \(x_2\) non installo | 0 | \(K+C\) |
+
+??? success "Soluzione con tutti i criteri"
+    - **Pessimismo (Wald)**: \(\max\) = \(K\) contro \(K+C\) → **installo**, per qualunque \(C>0\).
+    - **Ottimismo**: \(\min\) = \(K\) contro 0 → **non installo**.
+    - **Hurwicz**: \(\varphi(x_1)=K\), \(\varphi(x_2)=\alpha(K+C)\). Installo se
+
+        \[
+        \alpha(K+C)>K\iff C>K\,\frac{1-\alpha}{\alpha}
+        \]
+
+        Con \(K=2000\): se \(\alpha=0{,}5\) la soglia è \(C=2000\); se \(\alpha=0{,}2\) sale a 8000; se \(\alpha=0{,}8\) scende a 500.
+    - **Laplace**: \(\varphi(x_2)=(K+C)/2\) → installo se \(C>K\) (è Hurwicz con \(\alpha=1/2\), perché gli scenari sono due).
+    - **Rammarico (Savage)**: ottimi per scenario 0 e \(K\). Rammarico di \(x_1\): \((K,0)\) → \(K\); di \(x_2\): \((0,C)\) → \(C\). Installo se \(C>K\).
+
+    **Sensitività**: la soglia \(K(1-\alpha)/\alpha\) cresce **più che linearmente** quando \(\alpha\) si avvicina a 0. Chi ama il rischio (\(\alpha\) basso) non installa nemmeno se il danno possibile è grande; chi è prudente (\(\alpha\) alto) installa anche se il danno è piccolo. (Nelle slide, nel commento finale, le etichette delle due alternative risultano scambiate: basta rifare il conto per accorgersene.)
 
 ### Difetti formali: proprietà desiderabili di un criterio
 
@@ -132,6 +161,8 @@ Problema: se \(X\) e \(\Omega\) sono infiniti o **combinatori** (enormi), non po
 ## Esempio guida: il cammino minimo robusto
 
 Grafo con nodi \(s,1,2,t\) e archi \(s1, s2, 12, 21, 1t, 2t\). Quattro cammini possibili: s-1-t, s-2-t, s-1-2-t, s-2-1-t.
+
+--8<-- "fig/grafo-robusto.svg"
 
 === "A scenari"
     Tre scenari; ognuno fissa **insieme** tutti i costi:
@@ -190,6 +221,15 @@ Grafo con nodi \(s,1,2,t\) e archi \(s1, s2, 12, 21, 1t, 2t\). Quattro cammini p
 
     **Algoritmo del punto medio**: costi \((l+\varphi)/2\), un cammino minimo \(x_M\).
     **Teorema** (Kasperski e Zieliński 2006): \(R(x_M)\le 2R(x^*)\).
+    ??? note "Dimostrazione del fattore 2"
+        Siano \(A=x_M\setminus x^*\) e \(B=x^*\setminus x_M\) (gli archi che i due cammini non condividono).
+
+        1. \(x_M\) è minimo con i costi medi, quindi \(\varphi(A)+l(A)\le\varphi(B)+l(B)\), cioè \(\varphi(A)-l(B)\le\varphi(B)-l(A)\).
+        2. Il secondo membro è \(f(x^*)-f(x_M)\) nello scenario peggiore per \(x^*\) → vale al più \(R(x^*)\).
+        3. In \(\omega_{x_M}\), per ogni cammino \(y\): \(f(x_M)-f(y)=[f(x_M)-f(x^*)]+[f(x^*)-f(y)]\le R(x^*)+R(x^*)\).
+
+        Quindi \(R(x_M)\le2R(x^*)\).
+
     Nell'esempio s-1-t vale 14.5 (il minimo) → \(x_M\) = s-1-t, che è anche l'ottimo.
 
     **Robustezza relativa** a intervalli: \(\omega_x\) non basta più (gli archi comuni restano al denominatore e vanno messi al minimo); NP-hard (Averbakh 2005).
@@ -209,7 +249,7 @@ Grafo con nodi \(s,1,2,t\) e archi \(s1, s2, 12, 21, 1t, 2t\). Quattro cammini p
 |---|---|---|
 | **scenari** (K, costi legati) | NP-hard (costi medi: fattore K) | NP-hard (costi medi: fattore K) |
 | **intervalli** | **polinomiale** (Dijkstra con \(\varphi\)) | NP-hard (punto medio: fattore 2) |
-| **intervalli + budget \(\Gamma\)** | **polinomiale** (\(|A|+1\) cammini minimi) | – |
+| **intervalli + budget \(\Gamma\)** | **polinomiale** (\(\lvert A\rvert +1\) cammini minimi) | – |
 
 Con le probabilità (valore atteso) invece basta un cammino minimo con i costi attesi \(E[c_{ij}]\), grazie alla linearità del valore atteso.
 

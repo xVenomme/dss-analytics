@@ -27,6 +27,8 @@ Gli attori in gioco:
 1. centro prelievo → **HUB**, entro il lifetime;
 2. centro prelievo → **spoke** (entro il lifetime) → stabilizzazione → **HUB** entro l'extra-lifetime, anche con un **altro veicolo**.
 
+--8<-- "fig/spoke.svg"
+
 Vincoli particolari (quelli che lo rendono nuovo):
 
 - ogni campione si stabilizza **al più una volta**;
@@ -108,10 +110,12 @@ flowchart LR
 3. **Tempo**:
     - **finestre temporali**: \(e_r\le B_{p(r)}\le l_r\);
     - **lifetime** se non stabilizzata, scritto con un **big-M** che "spegne" il vincolo quando la richiesta è stabilizzata:
-      \[
-      A_r + st - e_r \le LT_r\Big(1-\sum z_{rs}^{kt}\Big) + M\sum z_{rs}^{kt}
-      \]
-      Se \(\sum z=0\) il vincolo impone il lifetime; se \(\sum z=1\) diventa inutile e vale invece il vincolo sull'extra-lifetime dopo lo spoke.
+
+        \[
+        A_r + st - e_r \le LT_r\Big(1-\sum z_{rs}^{kt}\Big) + M\sum z_{rs}^{kt}
+        \]
+
+        Se \(\sum z=0\) il vincolo impone il lifetime; se \(\sum z=1\) diventa inutile e vale invece il vincolo sull'extra-lifetime dopo lo spoke.
 
 Sono state provate altre due formulazioni: una seconda time-indexed e una con le **classiche variabili di routing**. Le time-indexed vanno **meglio**, ma risolvono all'ottimo (Python + Gurobi) solo istanze **piccole** (fino a circa 20 richieste e 10 veicoli).
 

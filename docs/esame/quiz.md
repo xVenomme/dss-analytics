@@ -1,10 +1,7 @@
 # Quiz di autoverifica
 
-Scegli un argomento e il numero di domande, poi premi **Inizia il quiz**. Dopo ogni risposta compare la spiegazione; alla fine trovi l'elenco delle domande da ripassare.
+Dopo ogni risposta trovi la spiegazione e il link alla pagina. Il sito ricorda gli errori: con **Solo i miei errori** ripeti quelle sbagliate finché non le azzecchi.
 
 <div id="quiz-app"></div>
-
-!!! tip "Come usarlo"
-    Il quiz serve a scoprire **cosa non sai**. Per ogni errore torna alla pagina di teoria e rifai la relativa *Verifica*. Le domande aperte dell'esame si preparano con le [domande con traccia di risposta](domande.md).
 
 <noscript>Per usare il quiz serve JavaScript.</noscript>

@@ -14,7 +14,7 @@ P=(X,\Omega,F,f,D,\Pi),\qquad f:X\times\Omega\to F
 |---|---|
 | preferenze complesse | multiobiettivo |
 | \(\lvert\Omega\rvert>1\) | incertezza (senza probabilità) / rischio (con probabilità) |
-| \(|D|>1\) | teoria dei giochi, decisioni di gruppo |
+| \(\lvert D\rvert >1\) | teoria dei giochi, decisioni di gruppo |
 
 ## Modellazione con variabili binarie
 

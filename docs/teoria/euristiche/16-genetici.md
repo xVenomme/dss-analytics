@@ -142,10 +142,12 @@ Cromosoma: \(2n\) bit, \(x_i=0\) se \(i\in A\), \(x_i=1\) se \(i\in B\).
 **Problema**: il crossover semplice (e anche quello doppio) può dare figli **sbilanciati**, cioè non ammissibili. Due rimedi:
 
 1. **Fitness penalizzata** (1992), da massimizzare:
-   \[
-   \tilde f(x) = C - \Big(\sum_{i<j} c_{ij}\,|x_i-x_j|\Big) - K\,\Big|\textstyle\sum_i x_i - n\Big|
-   \]
-   = costante − taglio − penalità di sbilanciamento. \(C\) e \(K\) sono grandi, di solito \(C = n^2\max c_{ij}\) e \(K = 2n\max c_{ij}\). Un figlio sbilanciato ha fitness bassa e tende a sparire.
+
+    \[
+    \tilde f(x) = C - \Big(\sum_{i<j} c_{ij}\,|x_i-x_j|\Big) - K\,\Big|\textstyle\sum_i x_i - n\Big|
+    \]
+
+    = costante − taglio − penalità di sbilanciamento. \(C\) e \(K\) sono grandi, di solito \(C = n^2\max c_{ij}\) e \(K = 2n\max c_{ij}\). Un figlio sbilanciato ha fitness bassa e tende a sparire.
 2. **Filtro di riparazione** (*repair method*, 1994) = una mutazione speciale che rende ammissibile un figlio. **Greedy balancing**: finché la partizione è sbilanciata, nel lato più numeroso prendo il nodo \(a\) con \(D_a=E_a-I_a\) massimo (costo esterno − interno, come in [Kernighan-Lin](13-ricerca-locale.md#algoritmo-di-kernighan-e-lin-1970)) e lo sposto dall'altra parte.
 
 I genitori si scelgono con probabilità proporzionale a \(\tilde f\).
@@ -222,6 +224,8 @@ I genitori si scelgono con probabilità proporzionale a \(\tilde f\).
     2. le posizioni vuote, partendo dopo il secondo taglio, le riempio con le città mancanti **nell'ordine in cui stanno in \(y\)** (letto anche lui dopo il secondo taglio: 2, 4, 3, 7, 5, 1, 6, 8 → senza 4, 5, 6: 2, 3, 7, 1, 8).
 
     Figlio: **(7, 1, 8, 4, 5, 6, 2, 3)**. OX conserva l'**ordine relativo** delle città.
+
+--8<-- "fig/pmx-ox.svg"
 
 ### Un ciclo completo (rappresentazione sentiero, città 1 fissa)
 

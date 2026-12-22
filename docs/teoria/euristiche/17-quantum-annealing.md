@@ -19,15 +19,7 @@
 | **Entanglement** | gli stati di più qubit sono legati: misurarne uno mi dice qualcosa sull'altro (es. due qubit danno sempre lo stesso valore, 00 o 11, mai 01 o 10, anche se ognuno da solo sembra casuale) | rappresento le interazioni tra variabili e le **catene** di qubit |
 | **Tunneling** | il sistema può **attraversare** una barriera di energia invece di salirci sopra | esco dai minimi locali (utile con barriere **alte ma strette**) |
 
-```mermaid
-flowchart LR
-  subgraph SA[Simulated Annealing]
-    a1[minimo locale] -- "sale sopra la barriera (temperatura)" --> a2[minimo globale]
-  end
-  subgraph QA[Quantum Annealing]
-    b1[minimo locale] -- "attraversa la barriera (tunneling)" --> b2[minimo globale]
-  end
-```
+--8<-- "fig/barriera.svg"
 
 ---
 
@@ -105,7 +97,7 @@ H(s)=\sum_i h_i s_i+\sum_{i<j}J_{ij}s_is_j
     Il minimo del QUBO è proprio la soluzione ottima dello zaino (oggetti 1 e 3, valore 8). Le soluzioni che violano il vincolo hanno energia alta per colpa della penalità.
     **Grafo del problema**: 3 vertici con pesi −85, −94, −53; archi 1–2 (120), 1–3 (40), 2–3 (60).
 
-    (In aula l'esempio era uno zaino con 4 oggetti e capacità 20, con il vincolo di disuguaglianza e quindi le variabili slack: stesso procedimento.)
+    (In aula: 4 oggetti, valori 7, 15, 12, 2, pesi 5, 10, 8, 1, capacità 20 e la stessa semplificazione "peso esattamente 20". L'ottimo è \(|0111\rangle\), oggetti 2, 3 e 4: peso 19, valore 29. Occhio: 19 non è 20, quindi con il vincolo di uguaglianza paga una piccola penalità, ma resta la stringa meno costosa. Con le slack il problema sparisce.)
 
 ---
 
@@ -118,7 +110,7 @@ flowchart LR
 
 1. **QUBO**: scrivo il problema in questa forma.
 2. **Grafo del problema**: un vertice per variabile (peso = coefficiente lineare); un arco tra due variabili che stanno nello stesso termine quadratico (peso = coefficiente).
-3. **Topologia della QPU** = il grafo dell'hardware: vertici = qubit (peso = **bias**), archi = coppie di qubit che possono interagire (peso = **coupling**). D-Wave ha tre topologie: **Chimera** (~2000 qubit), **Pegasus** (~5600), **Zephyr** (~4800, più connessa).
+3. **Topologia della QPU** = il grafo dell'hardware: vertici = qubit (peso = **bias**), archi = coppie di qubit che possono interagire (peso = **coupling**). D-Wave ha tre topologie: **Chimera** (circa 2000 qubit), **Pegasus** (circa 5600), **Zephyr** (circa 4800, più connessa).
 4. **Embedding** = metto il grafo del problema dentro la topologia (variabili → qubit, interazioni → archi fisici).
     - Se una corrispondenza uno-a-uno non esiste, una variabile la rappresento con una **catena** di qubit fortemente entangled, che devono dare tutti lo stesso valore.
     - Se alla fine non lo danno, la catena è **rotta** e decido a **maggioranza**.

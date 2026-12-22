@@ -57,9 +57,9 @@ Scatter Search
 
 | I 5 metodi | Cosa fanno |
 |---|---|
-| **Diversification Generation** | conta la **diversità**, non la qualità; spesso specifico del problema; popolazione ≤ 100 o \(5\,|R|\); deterministico o in parte casuale |
+| **Diversification Generation** | conta la **diversità**, non la qualità; spesso specifico del problema; popolazione ≤ 100 o \(5\,\lvert R\rvert \); deterministico o in parte casuale |
 | **Improvement** | ricerca locale (steepest descent); deve saper gestire anche soluzioni **non ammissibili** |
-| **Reference Set Update** | \(|R|\) di solito **< 20**: \(b_1\) migliori + \(b_2\) più distanti |
+| **Reference Set Update** | \(\lvert R\rvert \) di solito **< 20**: \(b_1\) migliori + \(b_2\) più distanti |
 | **Subset Generation** | quali sottoinsiemi di \(R\) combinare: prima tutte le coppie (tipo 1), poi terne = coppia + la migliore soluzione che non c'è (tipo 2), poi quaterne (tipo 3)… |
 | **Solution Combination** | combinazioni **strutturate e pesate**, che dipendono dalla rappresentazione; può dare più soluzioni, anche non ammissibili |
 
@@ -129,6 +129,8 @@ Strategie: *forward* (dalla peggiore alla migliore), *backward*, *mixed* (da ent
 2. Muovendosi ogni formica lascia **feromone**; a un bivio sceglie a caso ma preferisce le tracce più intense.
 3. Sul percorso breve si va e si torna prima → passando di nuovo, le formiche rinforzano quella traccia più in fretta.
 4. Il feromone **evapora** → le tracce poco usate si indeboliscono e spariscono.
+
+--8<-- "fig/aco.svg"
 
 Nessuna formica conosce il percorso migliore: lo trova la colonia, comunicando **in modo indiretto** attraverso l'ambiente (**stigmergia**).
 
@@ -228,6 +230,8 @@ La **velocità** (direzione e lunghezza del passo) è la somma di tre spinte, co
 \[
 v_i \leftarrow w\,v_i + c_1 r_1\,(p_i-x_i) + c_2 r_2\,(g-x_i),\qquad x_i\leftarrow x_i+v_i
 \]
+
+--8<-- "fig/pso.svg"
 
 ```text
 PSO

@@ -120,6 +120,8 @@ TSP simmetrico e asimmetrico · TSP con **precedenze** o **finestre temporali** 
 
 (1)–(3) è il **problema di assegnamento**: ogni città è visitata una volta, **ma non basta**. Posso ottenere **più sottocicli** separati, es. \(1\to2\to5\to1\) e \(3\to6\to4\to3\): rispettano (1) e (2) ma non sono un tour.
 
+--8<-- "fig/sottocicli.svg"
+
 **Vincoli di eliminazione dei sottocicli (SEC)**, due forme equivalenti:
 
 \[

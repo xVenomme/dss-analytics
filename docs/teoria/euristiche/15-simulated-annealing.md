@@ -95,6 +95,8 @@ Due fasi: dentro il `for` lavoro a temperatura fissa; fuori dal `for` passo alla
 | 1 | 0.90 | 0.37 | ≈ 0 |
 | 5 | 0.61 | 0.007 | ≈ 0 |
 
+--8<-- "fig/sa-curva.svg"
+
 Come leggere la tabella:
 
 - \(\theta\) **alta** → accetto anche grossi peggioramenti: **esploro** (quasi una passeggiata a caso);
@@ -126,10 +128,12 @@ Come leggere la tabella:
 - A \(\theta\) fissa il SA è una **catena di Markov**: per \(L\to\infty\) visita le soluzioni con la distribuzione di Boltzmann, \(\pi_\theta(s)\propto e^{-f(s)/\theta}\).
 - Per \(\theta\to 0\) questa distribuzione si **concentra sugli ottimi globali**.
 - Abbassando \(\theta\) a ogni passo, la probabilità di finire in un ottimo globale tende a 1 **se e solo se** il raffreddamento è **logaritmico**:
-  \[
-  \theta_k = \frac{c}{\log(k+1)},\qquad c\ge d^*
-  \]
-  dove \(d^*\) = profondità del più profondo minimo locale non globale (Geman e Geman 1984; Hajek 1988).
+
+    \[
+    \theta_k = \frac{c}{\log(k+1)},\qquad c\ge d^*
+    \]
+
+    dove \(d^*\) = profondità del più profondo minimo locale non globale (Geman e Geman 1984; Hajek 1988).
 
 !!! note "In pratica"
     Il raffreddamento logaritmico è **troppo lento** (in generale servono più iterazioni dell'enumerazione completa). Con quello geometrico la garanzia sparisce → il SA è un'**euristica**.
@@ -142,9 +146,11 @@ Come leggere la tabella:
 
 - Ammetto anche partizioni \((A,B)\) **sbilanciate**; vicino = sposto **un vertice** dall'altra parte.
 - Funzione **penalizzata** = peso del taglio + penalità di sbilanciamento:
-  \[
-  \text{cost}(A,B) = w(\delta(A)) + \beta\,(|A|-|B|)^2
-  \]
+
+    \[
+    \text{cost}(A,B) = w(\delta(A)) + \beta\,(|A|-|B|)^2
+    \]
+
 - Parametri usati:
     - \(\theta_0\) tale da accettare il **40%** delle mosse peggiorative;
     - \(L=16n\) (\(n\) = numero di vertici = dimensione del vicinato);

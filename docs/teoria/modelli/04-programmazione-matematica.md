@@ -107,6 +107,8 @@ Un falegname produce **tavoli** (\(x_1\)) e **sedie** (\(x_2\)); profitto 3 e 2 
 4. **Soluzione numerica**: ottimo nel vertice \(x_1=x_2=20\), profitto 100.
 5. **Validazione**: controllo e "simulo" la soluzione. Se scopro di aver dimenticato una risorsa (es. la colla — nel pasticciere era lo zucchero), aggiungo il vincolo e risolvo di nuovo. → *Il giro modello → soluzione → verifica si ripete.*
 
+--8<-- "fig/pl-grafica.svg"
+
 ---
 
 ## Programmazione matematica
@@ -213,6 +215,8 @@ N_{min}\, y \;\le\; x \;\le\; N_{max}\, y
     | 50 | no | no | **no** |
     | 300 | no | sì | sì (y = 1) |
     | 650 | no | no | no |
+
+--8<-- "fig/costi.svg"
 
 ### 2. Costo fisso di attivazione (fixed charge)
 

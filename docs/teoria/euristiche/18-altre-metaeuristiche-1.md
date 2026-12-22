@@ -125,6 +125,8 @@ ILS
 - perturbazione **double-bridge**: una 4-opt particolare, il giro diviso in quattro pezzi \(A\,B\,C\,D\) diventa \(A\,C\,B\,D\). Il 2-opt non riesce ad annullarla facilmente;
 - accetto se \(f(s^{*\prime})\le f(s^*)\).
 
+--8<-- "fig/double-bridge.svg"
+
 ---
 
 ## Variable Neighborhood Search (VNS)
@@ -179,6 +181,8 @@ Basic VNS
   until arresto (tempo CPU, iterazioni)
 ```
 
+--8<-- "fig/vns.svg"
+
 ??? example "Basic VNS su un TSP con 5 città"
     Distanze: AB 4, AC 5, AD 2, AE 7, BC 8, BD 3, BE 2, CD 2, CE 1, DE 7. Il ciclo parte e torna in A.
     Ricerca locale: **scambio di due città consecutive**, best improvement. Shaking in \(N_k\): **\(k\) scambi casuali** di due città qualsiasi, \(k_{max}=2\).
@@ -198,10 +202,12 @@ Basic VNS
 
 - **Forward** (\(k\) cresce) / **Backward** (\(k\) parte da \(k_{max}\) e scende) VNS; parametri \(k_{min}\), \(k_{step}\); posso anche accettare peggioramenti con una certa probabilità.
 - **Skewed VNS**. Problema: quando trovo una buona soluzione, la VNS tende a saltare lontano e diventa un multi-start. Rimedio: accetto \(s^*\) se
-  \[
-  f(s^*)-\alpha\, d(x,s^*)<f(x)
-  \]
-  con \(d\) = **distanza** (es. Hamming per variabili binarie). Così accetto soluzioni un po' peggiori ma **lontane**. Con \(\alpha=0\) torno alla Basic VNS. Il best lo tengo da parte.
+
+    \[
+    f(s^*)-\alpha\, d(x,s^*)<f(x)
+    \]
+
+    con \(d\) = **distanza** (es. Hamming per variabili binarie). Così accetto soluzioni un po' peggiori ma **lontane**. Con \(\alpha=0\) torno alla Basic VNS. Il best lo tengo da parte.
 - **VNDS** (Decomposition Search): dopo lo shaking le \(k\) componenti cambiate restano **libere**, le altre le **fisso**, e risolvo il sottoproblema piccolo → buona per istanze molto grandi (ogni sottoproblema si risolve in fretta).
 - Altre: **Parallel VNS**; **Primal-dual VNS** (euristiche sul duale per avere dei bound); **Variable Neighborhood Branching** (VNS dentro un solutore MIP, vicinati definiti da vincoli di *local branching*); **Formulation Space Search** (quando si blocca, cambio **formulazione** del problema).
 - Cronologia: Basic VNS 1997 (idea del 1995); VND, RVNS, GVNS, SVNS, VNDS: Hansen e Mladenović 2001.
@@ -216,10 +222,12 @@ Come funziona:
 
 - a ogni elemento \(i\) associo una **penalità** \(p_i(t)\) che cambia nel tempo; \(I_i(s)=1\) se la soluzione \(s\) contiene \(i\);
 - ottimizzo una funzione ausiliaria, di solito **additiva**:
-  \[
-  h_t(s)=f(s)+\lambda\sum_i p_i(t)\,I_i(s)
-  \]
-  (oppure moltiplicativa: \(h_t(s)=\sum_{i\in s}p_i(t)\,c_i\) se \(f(s)=\sum_{i\in s}c_i\));
+
+    \[
+    h_t(s)=f(s)+\lambda\sum_i p_i(t)\,I_i(s)
+    \]
+
+    (oppure moltiplicativa: \(h_t(s)=\sum_{i\in s}p_i(t)\,c_i\) se \(f(s)=\sum_{i\in s}c_i\));
 - la ricerca locale minimizza \(h_t\) e mi restituisce **due** soluzioni: l'ottimo locale \(s\) per \(h_t\) e la migliore \(s_f\) **rispetto a \(f\)** incontrata;
 - **aggiorno le penalità** (a caso o con memoria; a ogni passo, negli ottimi locali o ogni \(n\) iterazioni) e riparto.
 
@@ -237,16 +245,20 @@ Voudouris e Tsang (1995). È un caso particolare della DLS che **fissa** le scel
 
 - **Cosa penalizzo**: le **features** = caratteristiche che distinguono le soluzioni (TSP: "l'arco \((i,j)\) è nel giro"; zaino: "l'oggetto 6 è nello zaino"). Ogni feature ha un **costo** \(c_i\) (TSP: la lunghezza dell'arco, \(c_i=d_{ij}\)).
 - **Funzione estesa**:
-  \[
-  f^*(s)=f(s)+\lambda\sum_{i} p_i\,I_i(s)
-  \]
-  con \(p_i\) = quante volte ho penalizzato la feature \(i\) (all'inizio tutte 0).
-  Taratura tipica: \(\lambda = a\cdot f(s)/(\text{n. features in } s)\), con \(s\) primo ottimo locale e \(0<a\le1\). Nel TSP \(f(s)/N\) è l'arco medio di un buon giro; es. \(f=10\,000\), \(N=100\), \(a=0.3\) → \(\lambda=30\).
+
+    \[
+    f^*(s)=f(s)+\lambda\sum_{i} p_i\,I_i(s)
+    \]
+
+    con \(p_i\) = quante volte ho penalizzato la feature \(i\) (all'inizio tutte 0).
+    Taratura tipica: \(\lambda = a\cdot f(s)/(\text{n. features in } s)\), con \(s\) primo ottimo locale e \(0<a\le1\). Nel TSP \(f(s)/N\) è l'arco medio di un buon giro; es. \(f=10\,000\), \(N=100\), \(a=0.3\) → \(\lambda=30\).
 - **Quando e come aggiorno**: **solo negli ottimi locali**. Aumento di 1 la penalità della feature (presente nella soluzione) con **utilità** massima:
-  \[
-  u_i(s)=I_i(s)\,\frac{c_i}{1+p_i}
-  \]
-  → colpisco le feature **costose** e **poco penalizzate finora** (è la risposta alle insidie viste sopra).
+
+    \[
+    u_i(s)=I_i(s)\,\frac{c_i}{1+p_i}
+    \]
+
+    → colpisco le feature **costose** e **poco penalizzate finora** (è la risposta alle insidie viste sopra).
 
 ??? example "Una penalizzazione GLS sul TSP con 5 città"
     Stessa istanza dell'esempio VNS, stesso vicinato, \(\lambda=4\), tutte le \(p_i=0\). La ricerca locale si ferma in \(s\) = A–B–D–C–E, \(f=17\).
@@ -281,10 +293,12 @@ GRASP
 
 - **RCL per cardinalità** (classifica): i migliori \(k\) (o la frazione \(\alpha\) della classifica);
 - **RCL per valore** (minimizzazione): gli elementi con
-  \[
-  c\le c_{min}+\alpha\,(c_{max}-c_{min}),\qquad \alpha\in[0,1]
-  \]
-  \(\alpha=0\) → **greedy puro**; \(\alpha=1\) → **costruzione casuale**.
+
+    \[
+    c\le c_{min}+\alpha\,(c_{max}-c_{min}),\qquad \alpha\in[0,1]
+    \]
+
+    \(\alpha=0\) → **greedy puro**; \(\alpha=1\) → **costruzione casuale**.
 
 \(\alpha\) è decisivo e dipende dal problema: lo taro con prove, oppure lo faccio variare (a caso, o in base ai risultati: **Reactive GRASP**, dove la distribuzione di \(\alpha\) si adatta a quanto rende ogni valore).
 

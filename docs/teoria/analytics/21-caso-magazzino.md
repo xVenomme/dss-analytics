@@ -63,6 +63,8 @@
 4. **Scelta della posizione** di ogni articolo, con priorità: piano terra prima del primo piano, evitare le aree speciali, preferire certi corridoi.
 5. **Zone che si allargano** a fine giornata. Si era visto che gli ordini "brutti" restavano per ultimi e davano giri pessimi → man mano che restano meno ordini aggiungo corridoi alla zona, fino a tutto il magazzino.
 
+--8<-- "fig/zona.svg"
+
 Il batching **non** chiama un algoritmo di routing: valuta le picklist con la zona.
 
 ---
@@ -83,6 +85,7 @@ Il batching **non** chiama un algoritmo di routing: valuta le picklist con la zo
 
 Confronto su giornate reali di quattro combinazioni: (picklist originali | nuovo batching) × (giri originali | nuovo routing).
 
+- Percorso medio giornaliero ridotto, nei quattro giorni di test: solo batching nuovo o solo routing nuovo tra **8% e 20%**, tutti e due insieme tra **31% e 37%**.
 - Già **solo il nuovo routing** o **solo il nuovo batching** danno risparmi importanti.
 - **Batching + routing nuovi**: percorso totale ridotto di circa **un terzo** (decine di km al giorno in meno).
 - Gli algoritmi sono stati integrati nel sistema di gestione del magazzino.

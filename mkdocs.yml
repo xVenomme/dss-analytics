@@ -8,6 +8,7 @@ copyright: Appunti personali rielaborati. Non sostituiscono il materiale ufficia
 
 theme:
   name: material
+  custom_dir: overrides
   language: it
   icon:
     logo: material/chart-timeline-variant-shimmer
@@ -39,7 +40,11 @@ theme:
     - search.highlight
     - search.share
     - content.code.copy
+    - content.tooltips
     - content.tabs.link
+
+hooks:
+  - hooks/studio.py
 
 plugins:
   - search:
@@ -72,6 +77,10 @@ markdown_extensions:
   - pymdownx.inlinehilite
   - pymdownx.keys
   - pymdownx.smartsymbols
+  - pymdownx.snippets:
+      base_path: [includes]
+      check_paths: true
+      auto_append: [abbreviazioni.md]
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -84,9 +93,10 @@ markdown_extensions:
 
 extra_javascript:
   - javascripts/mathjax.js
-  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+  - javascripts/vendor/mathjax/tex-mml-chtml.js
   - javascripts/quiz-data.js
   - javascripts/flashcards-data.js
+  - javascripts/esercizi.js
   - javascripts/study.js
 
 extra_css:
@@ -95,14 +105,21 @@ extra_css:
 nav:
   - Home:
       - index.md
-      - Calendario delle lezioni: calendario.md
       - Come usare il sito: come-usare.md
-  - Esame:
+      - Calendario delle lezioni: calendario.md
+      - I miei progressi: progressi.md
+  - Allenati:
       - esame/index.md
-      - Piano di studio (fino al 14/12): esame/piano-studio.md
-      - Domande d'esame con risposta: esame/domande.md
-      - Quiz di autoverifica: esame/quiz.md
+      - Piano di studio: esame/piano-studio.md
       - Flashcard: esame/flashcard.md
+      - Quiz: esame/quiz.md
+      - Palestra di esercizi: esame/palestra.md
+      - Simulazione d'esame: esame/simulazione.md
+      - Domande d'esame con risposta: esame/domande.md
+  - Ripasso:
+      - Riassunto di tutto il corso: esame/riassunto.md
+      - Dimostrazioni da sapere: esame/dimostrazioni.md
+      - Confronti e collegamenti: esame/confronti.md
       - Formulario: esame/formulario.md
       - Glossario: esame/glossario.md
       - Tesine: esame/tesine.md

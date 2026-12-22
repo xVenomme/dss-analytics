@@ -164,6 +164,8 @@ Serve un **compromesso tempo–costo**.
 2. Per ogni politica faccio **tante simulazioni Monte Carlo** del processo (*what-if analysis*) e misuro due indicatori: **durata media** e **costo sprecato se il consenso è negato**.
 3. Confronto le politiche con l'**analisi di dominanza**: una politica è **dominata** se un'altra è migliore o uguale su entrambi gli indicatori e strettamente migliore su almeno uno. Le **non dominate** formano la **frontiera di Pareto**. Per ognuna trovo anche le attività critiche.
 
+--8<-- "fig/pareto.svg"
+
 **Risultato (qualitativo)**: anticipare gli esami accorcia la durata ma alza il costo in caso di diniego; ritardarli fa risparmiare ma allunga il processo. La gestione attuale del centro sta nel mezzo. La scelta finale è del decisore, che però ora vede il compromesso in modo esplicito.
 
 ### Fase 2 — Scheduling con fallimenti irreversibili (PSUF)

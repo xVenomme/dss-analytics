@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
+  {% if page and page.content and 'class="mermaid"' in page.content %}<script src="{{ 'javascripts/vendor/mermaid/mermaid.min.js' | url }}"></script>{% endif %}
+{% endblock %}

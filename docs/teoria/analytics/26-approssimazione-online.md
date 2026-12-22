@@ -92,6 +92,8 @@ restituisci C
     Risultato: \(C=\{A,B,C,E,F,G\}\), \(|C|=6\). Il matching è \(M=\{AB, CE, FG\}\) → \(OPT\ge3\).
     L'ottimo vale proprio 3: \(\{B,E,F\}\) copre tutti gli archi. Rapporto \(6/3=2\) → la garanzia è **stretta** (non si può migliorare l'analisi).
 
+--8<-- "fig/vertex-cover.svg"
+
 ### Classi di approssimazione
 
 Dal punto di vista dell'approssimazione i problemi NP-difficili **non sono tutti uguali**:
@@ -135,6 +137,7 @@ In pratica: PTAS = posso avvicinarmi quanto voglio all'ottimo, ma il tempo può 
 ??? example "List scheduling: perché \(2-1/m\)"
     Lower bound: \(OPT\ge\max\left\{\frac{\sum_h p_h}{m},\ \max_h p_h\right\}\) (il carico medio per macchina, e il lavoro più lungo).
     Sia \(j\) l'ultimo lavoro a finire. Quando parte, tutte le macchine sono occupate → parte al più a \(\frac{\sum_h p_h-p_j}{m}\). Quindi
+
     \[
     C_{max}\le\frac{\sum_h p_h}{m}+\left(1-\frac1m\right)p_j\le OPT+\left(1-\frac1m\right)OPT=\left(2-\frac1m\right)OPT .
     \]
@@ -196,6 +199,8 @@ Tutto dipende da \(i\). La scelta migliore è \(i=B-1\):
 
 Rapporto competitivo: \(\dfrac{2B-1}{B}=2-\dfrac1B\). Da ricordare: è il migliore possibile per un algoritmo deterministico.
 
+--8<-- "fig/sci.svg"
+
 ??? example "Esempio numerico con B = 10"
     Strategia "affitta 9 giorni, poi compra":
 
@@ -247,6 +252,8 @@ FF(L)\le 1{,}7\,OPT(L)\quad\text{per ogni } L
     | FFD (offline: ordino in modo decrescente, poi FF) | {0,6 0,4} {0,6 0,3 0,1} {0,5 0,3 0,2} | 3 = ottimo |
 
     Next Fit spreca spazio perché non torna mai sui contenitori chiusi. FFD fa meglio perché **conosce tutta la sequenza** e la può ordinare → non è un algoritmo online.
+
+--8<-- "fig/bin-packing.svg"
 
 ??? example "Le istanze peggiori"
     **Next Fit.** \(4n\) oggetti che alternano \(\tfrac12\) e \(\tfrac1{2n}\).

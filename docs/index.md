@@ -3,18 +3,17 @@ hide:
   - navigation
 ---
 
-# DSS & Analytics — appunti di studio
+# DSS & Analytics
 
-Appunti **rielaborati** per l'esame di **Decision Support Systems and Analytics** (Laurea Magistrale, a.a. 2026/27): teoria, esempi svolti, domande d'esame con risposta, quiz, flashcard e formulario.
+<p class="lead">Tutto il corso di Decision Support Systems and Analytics in un posto solo: teoria, esercizi, domande e ripasso.</p>
 
 <div class="countdown" data-picker="1"></div>
 
-!!! info "L'esame in due righe"
-    **Prova scritta** con domande prevalentemente **aperte** su tutto il programma, più una **tesina** (teorica o implementativa), le cui modalità sono state presentate a lezione il 9/12 (vedi [Tesine](esame/tesine.md)). Il **laboratorio** si valuta a parte, con un **progetto** e una presentazione finale. Appelli: mer **10/2/2027** o mer **24/2/2027**; nel countdown scegli la tua data. Dettagli: [Esame](esame/index.md).
+<div id="oggi-app"></div>
 
 ## Teoria: tutti gli argomenti
 
-Ogni pagina spiega l'argomento con definizioni, modelli ed esempi svolti, e finisce con le domande di verifica. Su schermi stretti l'intero menu del sito si apre con l'icona **☰** in alto a sinistra.
+Il pallino accanto a ogni pagina mostra a che punto sei: vuoto = da leggere, rosso = da rifare, giallo = così così, verde = la so.
 
 <div class="grid cards" markdown>
 
@@ -71,18 +70,22 @@ Ogni pagina spiega l'argomento con definizioni, modelli ed esempi svolti, e fini
 
 </div>
 
-## Strumenti per l'esame
+## Strumenti
 
 <div class="grid cards" markdown>
 
-- :material-calendar-check: **[Piano di studio fino al 14/12](esame/piano-studio.md)**
-  Un piano giorno per giorno con caselle da spuntare e barra di avanzamento.
-- :material-comment-question: **[Domande d'esame con risposta](esame/domande.md)**
-  Le domande aperte tipiche, con una traccia di risposta per ciascuna.
-- :material-head-check: **[Quiz](esame/quiz.md)** e **[Flashcard](esame/flashcard.md)**
-  Autoverifica rapida, filtrabile per argomento.
-- :material-function-variant: **[Formulario](esame/formulario.md)** e **[Glossario](esame/glossario.md)**
-  Formule, criteri e definizioni in una pagina.
+- :material-calendar-check: **[Piano di studio](esame/piano-studio.md)**<br>
+  Divide le pagine nei giorni che hai fino all'appello.
+- :material-dumbbell: **[Palestra di esercizi](esame/palestra.md)**<br>
+  Esercizi con numeri sempre nuovi e svolgimento passo per passo.
+- :material-timer-edit-outline: **[Simulazione d'esame](esame/simulazione.md)**<br>
+  Domande aperte a tempo, con traccia e autovalutazione.
+- :material-cards-outline: **[Flashcard](esame/flashcard.md)** e **[Quiz](esame/quiz.md)**<br>
+  Ripasso a intervalli e domande a scelta multipla.
+- :material-comment-question: **[Domande con risposta](esame/domande.md)** e **[Dimostrazioni](esame/dimostrazioni.md)**<br>
+  Quello che si scrive allo scritto.
+- :material-book-open-variant: **[Riassunto](esame/riassunto.md)**, **[Confronti](esame/confronti.md)**, **[Formulario](esame/formulario.md)**<br>
+  Per gli ultimi giorni.
 
 </div>
 

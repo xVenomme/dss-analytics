@@ -39,6 +39,7 @@ In forma matriciale: \(\min\, c^T x\) con \(Ax \ge b,\ x\ge 0\).
 
 !!! info "Un po' di storia"
     Uno dei primi problemi di ottimizzazione (anni '30–'40), nato per ridurre il costo del cibo dei soldati USA.
+
     - **Stigler** stima con un metodo euristico una dieta da circa 40 \$ l'anno (prezzi 1939).
     - Nel 1947 lo si risolve con il nuovissimo **metodo del simplesso**: 9 vincoli, 77 variabili, 9 persone con calcolatrici da tavolo, circa 120 giorni-uomo.
     - Risultato: l'euristica di Stigler sbagliava di appena **24 centesimi** l'anno. È il primo calcolo di ottimizzazione "su larga scala".
@@ -134,6 +135,23 @@ flowchart LR
 
 !!! tip "Quando un processo decisionale è efficace"
     La qualità della decisione dipende da **qualità e adeguatezza delle informazioni**, **quante alternative** considero e **quanto è pertinente l'analisi**. Più informazioni non vuol dire per forza meglio: servono informazioni e analisi **del tipo giusto**.
+
+---
+
+### Il ciclo di Simon
+
+Herbert **Simon** (1982) vede la decisione come un **ciclo** in poche fasi. È lo stesso processo dei 7 passi, raccontato in modo più compatto:
+
+--8<-- "fig/simon.svg"
+
+| Fase di Simon | Passi corrispondenti |
+|---|---|
+| **Intelligence**: capisco che c'è un problema e raccolgo dati | 1, 2 |
+| **Design**: costruisco le alternative e il modello | 3 |
+| **Choice**: valuto e scelgo | 4, 5 |
+| **Implementation**: attuo e controllo | 6, 7 |
+
+Da ricordare: è **ciclico**. Se in una fase mi accorgo che qualcosa non va, torno indietro.
 
 ---
 

@@ -129,6 +129,8 @@ Chi ha bisogno di un rene ha spesso un familiare o un amico pronto a donare, ma 
 
     Cicli: {1,2} (lunghezza 2), {2,3,4} e {1,5,6} (lunghezza 3).
 
+    --8<-- "fig/kidney.svg"
+
     | Lunghezza massima \(L\) | Scelta ottima | Trapianti |
     |---|---|---|
     | 2 | {1,2} | 2 |

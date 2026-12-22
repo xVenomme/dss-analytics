@@ -82,10 +82,12 @@ Le fasi 1–2 si fanno **con la docente**, la 3 **sotto la sua supervisione**, l
 ### Metriche da conoscere
 
 - **Gap percentuale** di un'euristica su un problema di minimo:
-  \[
-  \text{gap}\% = 100\cdot\frac{z_H - z^*}{z^*}
-  \]
-  dove \(z^*\) è l'ottimo, oppure il miglior valore noto o il miglior *lower bound*. In quest'ultimo caso il gap è una **sovrastima** dell'errore vero.
+
+    \[
+    \text{gap}\% = 100\cdot\frac{z_H - z^*}{z^*}
+    \]
+
+    dove \(z^*\) è l'ottimo, oppure il miglior valore noto o il miglior *lower bound*. In quest'ultimo caso il gap è una **sovrastima** dell'errore vero.
 - **MIP gap** del solver: \(\dfrac{|z_{\text{inc}} - z_{\text{bound}}|}{|z_{\text{inc}}|}\), cioè la distanza tra la migliore soluzione intera trovata (*incumbent*) e il miglior bound. Se un solver si ferma per limite di tempo, va **sempre** riportato.
 - Per algoritmi randomizzati: **media, deviazione standard, migliore e peggiore** su \(k\) run, più la percentuale di run che trovano l'ottimo (*success rate*).
 - Grafici tipici: **tempo vs dimensione** (scala log se esplode), **gap vs istanza**, box-plot dei gap per classe di istanze, **profili di prestazione** per confrontare più algoritmi.

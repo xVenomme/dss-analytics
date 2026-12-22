@@ -25,6 +25,8 @@
 
 Esempio \(D=2\): \(T=7\), branch {1, 2, 3}, foglie {4, 5, 6, 7}. Per la foglia 5: \(A^L(5)=\{1\}\), \(A^R(5)=\{2\}\).
 
+--8<-- "fig/oct-albero.svg"
+
 ---
 
 ## 1. Struttura dell'albero (gli split)

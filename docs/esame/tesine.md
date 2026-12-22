@@ -1,9 +1,9 @@
 # Tesine
 
 !!! warning "Le regole ufficiali non sono nelle slide"
-    Le modalità delle **tesine teoriche** e **implementative** sono state presentate a voce nella lezione 28 (mer 9/12, ore 12, aula N8) e non compaiono nel materiale caricato. Usa la lista qui sotto per segnare quanto detto in aula e le comunicazioni ufficiali del corso; il resto della pagina è solo una traccia di lavoro.
+    Le modalità delle **tesine teoriche** e **implementative** sono state presentate a voce nella lezione 28 (mer 9/12, ore 12, aula N8) e non compaiono nel materiale caricato. Prima di iniziare conviene chiederle alla docente o a un collega e segnarle nella lista qui sotto; il resto della pagina è solo una traccia di lavoro.
 
-## Cosa annotare a lezione
+## Cosa verificare (Moodle o chiedendo a chi era in aula)
 
 - [ ] differenza tra tesina **teorica** e **implementativa**
 - [ ] come si sceglie o si assegna l'argomento, e le date

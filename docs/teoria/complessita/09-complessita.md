@@ -38,6 +38,8 @@ Guardo solo l'**ordine di grandezza**: ignoro costanti moltiplicative e termini 
 
 Graficamente: con \(O\) la \(f\) sta sotto \(c_2 g\), con \(\Omega\) sopra \(c_1 g\), con \(\Theta\) in mezzo alla fascia. Conta solo da \(n_0\) in poi (prima può uscire).
 
+--8<-- "fig/asintotica.svg"
+
 **Proprietà**: \(\Theta \iff O\) e \(\Omega\); transitività; riflessività; \(\Theta\) è simmetrica; \(f=O(g)\iff g=\Omega(f)\) (simmetria trasposta).
 
 **Chi cresce più in fretta**: \((\log n)^c \prec n^d \prec a^n \prec n! \prec n^n\) (con \(c,d\ge1\), \(a>1\)).
@@ -136,15 +138,7 @@ Altri NP-completi famosi (in versione decisionale):
 | **vertex cover** | posso coprire tutti gli archi con al più \(k\) nodi? |
 | **clique** | esiste un sottografo completo con almeno \(k\) nodi? |
 
-```mermaid
-flowchart TB
-  subgraph DEC[Problemi decidibili]
-    subgraph NP[NP]
-      P[P<br/>cammino minimo, PL, MST, matching]
-      NPC[NP-completi<br/>SAT, TSP, knapsack, vertex cover]
-    end
-  end
-```
+--8<-- "fig/p-np.svg"
 
 *(Disegno valido se \(P\neq NP\), come quasi tutti pensano.)*
 

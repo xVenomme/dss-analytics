@@ -124,6 +124,12 @@ Ogni infermiere lavora **5 giorni di fila** e poi riposa **2**. Il giorno \(d\) 
 
     Trucco per non sbagliare: in ogni riga mancano i **due giorni subito prima** dei 5 che lavorano (es. lunedì manca chi ha iniziato mar e mer: è a riposo).
 
+--8<-- "fig/turni.svg"
+
+**Soluzione** (calcolata per enumerazione): servono almeno **23 infermieri**. Una soluzione ottima è \(x=(0,2,4,6,2,2,7)\) da lunedì a domenica. Controllo sul lunedì: \(0+6+2+2+7=17\) ✓.
+
+Perché più di 19 (il giorno più pesante)? Ogni infermiere copre 5 giorni, quindi servono almeno \(\lceil 105/5\rceil=21\) persone; i turni consecutivi e l'interezza alzano ancora il numero.
+
 La realtà è molto più complicata → caso successivo.
 
 ---

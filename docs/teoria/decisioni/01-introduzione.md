@@ -196,7 +196,7 @@ Stesso mercato, stessi clienti: **vince chi usa i dati per decidere**.
 | piani e prezzi diversi | segmentazione della domanda |
 
 !!! info "Netflix Prize (2006)"
-    Un milione di dollari a chi migliorava del 10% il sistema di raccomandazione. Vinto nel 2008, ma l'algoritmo vincente **non è mai stato usato**: troppo complesso e costoso rispetto al guadagno.
+    Un milione di dollari a chi migliorava del 10% il sistema di raccomandazione. Lo ha vinto il team BellKor's Pragmatic Chaos (premio assegnato nel 2009; le slide riportano 2008), ma l'algoritmo vincente **non è mai stato usato**: troppo complesso e costoso rispetto al guadagno.
     **Morale**: la soluzione migliore "sulla carta" deve anche essere **praticabile**.
 
 ---

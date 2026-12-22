@@ -37,6 +37,8 @@ Occhio: lo **stesso problema** cambia natura a seconda dell'orizzonte e del tipo
 
 Obiettivi diversi → il sistema si comporta in modo diverso.
 
+--8<-- "fig/mediana-centro.svg"
+
 **Varianti** (ognuna nasce da un vincolo pratico):
 
 - **CFLP** (*capacitated*): ogni impianto ha una capacità massima → magazzini, server, ospedali;
@@ -83,6 +85,7 @@ Dati: \(S\) siti, \(D\) clienti, \(c_{ij}\) costo se \(j\) serve \(i\), \(f_j\) 
 Variabili: \(y_j=1\) se apro \(j\); \(x_{ij}=1\) se \(i\) è assegnato a \(j\).
 
 === "Facility location non capacitata (UFLP)"
+
     \[
     \begin{aligned}
     \min\ & \sum_{j\in S} f_j y_j + \sum_{i\in D}\sum_{j\in S} c_{ij}x_{ij}\\
@@ -108,11 +111,13 @@ Variabili: \(y_j=1\) se apro \(j\); \(x_{ij}=1\) se \(i\) è assegnato a \(j\).
     - \(x_{ij}\in[0,1]\) → la domanda si può **dividere** tra più impianti.
 
 === "p-mediana"
+
     \[
     \min\sum_{i,j}d_ic_{ij}x_{ij}\quad\text{s.t.}\quad \sum_j x_{ij}=1,\quad x_{ij}\le y_j,\quad \sum_j y_j = p
     \]
 
 === "p-centro"
+
     \[
     \min z\quad\text{s.t.}\quad \sum_j x_{ij}=1,\quad x_{ij}\le y_j,\quad \sum_j y_j=p,\quad z\ge \sum_j c_{ij}x_{ij}\ \ \forall i
     \]
@@ -154,6 +159,7 @@ Problemi di sola allocazione (la merce scorre da chi fornisce a chi chiede, risp
     | produzione | abbastanza uniforme | **stagionale** |
 
     Esigenza comune: **assorbire la stagionalità** con le scorte. Vincolo comune: la **tecnologia del freddo** in magazzino e nel trasporto. Le due domande si compensano: quando una cala l'altra sale.
+
 - **Barriere all'ingresso**: magazzini frigoriferi di proprietà (spesso già ammortizzati, anche grazie a incentivi statali) o a noleggio (conveniente solo con grandi volumi) → un nuovo entrante non ha né gli uni né gli altri.
 - **Catena del freddo** (in produzione, trasporto, stoccaggio e vendita):
     - refrigerazione → 0/+4 °C, rallenta il deterioramento per qualche giorno;

@@ -31,6 +31,8 @@ Ricerca locale
 **Ottimo locale** = nessun vicino è migliore: \(f(\bar x)\le f(x)\ \forall x\in N(\bar x)\).
 Occhio: un ottimo **globale** è anche locale, ma **non viceversa**.
 
+--8<-- "fig/minimi-locali.svg"
+
 **Search graph** (modo utile per immaginarla):
 
 - nodi = soluzioni ammissibili;
@@ -85,6 +87,8 @@ Soluzione iniziale: da un'euristica costruttiva. Vicinato **k-opt** = tutti i to
 Osservazione (caso euclideo): se il tour **si incrocia**, posso accorciarlo.
 
 Mossa: tolgo \((i,j)\) e \((h,k)\), aggiungo \((i,h)\) e \((j,k)\). In pratica un pezzo del giro viene **percorso al contrario**.
+
+--8<-- "fig/due-opt.svg"
 
 \[
 \text{la mossa conviene se}\quad c_{ij}+c_{hk} > c_{ih}+c_{jk}
@@ -242,8 +246,8 @@ Dalla metà degli anni '80 nascono metodi che **generalizzano** la ricerca local
 | Iterated Local Search | Lourenço, Martin, Stützle 2003 | [18](18-altre-metaeuristiche-1.md) |
 | Guided Local Search | Voudouris, Tsang 1995 | [18](18-altre-metaeuristiche-1.md) |
 | Dynamic Local Search | Hoos, Stützle 2004 | [18](18-altre-metaeuristiche-1.md) |
-| GRASP | Feo, Resende 1989 | [19](19-altre-metaeuristiche-2.md) |
-| ALNS | Ropke, Pisinger 2006 | [19](19-altre-metaeuristiche-2.md) |
+| GRASP | Feo, Resende 1989 | [18](18-altre-metaeuristiche-1.md#grasp) |
+| ALNS | Ropke, Pisinger 2006 | [18](18-altre-metaeuristiche-1.md#adaptive-lns-alns) |
 | Scatter Search, Path Relinking | Glover 1977; 1989/1993 | [19](19-altre-metaeuristiche-2.md) |
 | Ant Colony Optimization | Colorni, Dorigo, Maniezzo 1992 | [19](19-altre-metaeuristiche-2.md) |
 | Very Large Neighborhood Search | Ahuja et al. 2002 | |

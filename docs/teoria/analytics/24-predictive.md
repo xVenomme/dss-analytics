@@ -134,6 +134,8 @@ G=1-\sum_k p_k^2
 
 (\(p_k\) = frazione del gruppo nella classe \(k\)). Vale 0 se il gruppo è puro, 0.5 se è metà e metà con due classi. Una divisione la valuto con la media dei Gini dei due gruppi, pesata per quanti elementi hanno.
 
+--8<-- "fig/cart.svg"
+
 ??? example "CART sull'esempio"
     Clienti in ordine di mesi: B (5, sì), D (9, sì), C (22, no), A (30, no).
 
@@ -152,6 +154,8 @@ G=1-\sum_k p_k^2
 
 - **Overfitting** = modello troppo complesso, impara anche il **rumore**: pochi errori sul training, tanti su dati nuovi.
 - **Underfitting** = modello troppo semplice: sbaglia già sul training.
+
+--8<-- "fig/overfitting.svg"
 
 Regola d'oro: un modello **non si valuta sui dati con cui l'ho costruito**.
 

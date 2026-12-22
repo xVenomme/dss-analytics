@@ -24,6 +24,8 @@ Anche qui sostituisco \(f(x,\omega)\) con una funzione \(\varphi_\pi(x)\), ma or
 | **vincoli probabilistici** (*chance constraints*) | i vincoli devono valere con probabilità \(\ge 1-\alpha\) | accetto di violarli con probabilità \(\alpha\) |
 | **stocastica a due stadi** | decido ora (1° stadio), **correggo** dopo aver visto \(\omega\) (2° stadio, *recourse*); minimizzo il costo atteso totale | decisioni in più fasi |
 
+--8<-- "fig/var-cvar.svg"
+
 !!! note "Due cose da ricordare sul valore atteso"
     - con probabilità **tutte uguali** è proprio il criterio di **Laplace**;
     - **non** è il risultato che otterrò: è una media su tante ripetizioni. In un singolo caso otterrò uno dei valori possibili.
@@ -54,6 +56,7 @@ Se sapessi in anticipo lo scenario, sceglierei sempre la decisione migliore: bas
 \[
 E[\text{con informazione perfetta}] = 0.3\cdot20+0.5\cdot35+0.2\cdot70 = 37.5
 \]
+
 \[
 \text{EVPI} = 37.5 - 29.5 = 8
 \]

@@ -136,6 +136,8 @@ Se unisco il ciclo di \(i\) con quello di \(j\), collego direttamente \(i\) e \(
 s_{ij}=c_{1i}+c_{1j}-c_{ij}
 \]
 
+--8<-- "fig/savings.svg"
+
 Regola: unisco via via le coppie con **risparmio massimo**, purché
 
 - \(i\) e \(j\) stiano in cicli **diversi**;
@@ -181,6 +183,8 @@ Valgono per il **TSP metrico** e hanno una **garanzia**.
 
     Occhio: se calcolo il matching con un'euristica (per fare prima) **perdo la garanzia** 3/2.
 
+--8<-- "fig/christofides.svg"
+
 ??? example "Sull'istanza di esempio"
     **MST** (Prim da A): A–E 8, E–B 6, B–C 3, B–D 7, D–F 6 → peso **30** (≤ 43 ✓).
 
@@ -194,10 +198,12 @@ Per TSP **nel piano** (distanze euclidee).
 === "Generazione di inviluppo"
     1. Parto dal poligono \(P_0\) = **inviluppo convesso** dei punti (si calcola in \(O(n\log n)\), Graham 1972). Il suo perimetro è già un ciclo, ma non tocca ancora tutti i punti.
     2. Per ogni lato \((v_i,v_j)\) calcolo quanto costa al minimo inserire un punto interno \(v_h\):
-       \[
-       w_{ij}=\min_h\{c_{ih}+c_{hj}\}
-       \]
-       (i punti con lo stesso "costo" \(w\) stanno su un'**ellisse** con fuochi \(v_i,v_j\): \(w_{ij}\) è la più piccola ellisse che tocca un punto).
+
+        \[
+        w_{ij}=\min_h\{c_{ih}+c_{hj}\}
+        \]
+
+        (i punti con lo stesso "costo" \(w\) stanno su un'**ellisse** con fuochi \(v_i,v_j\): \(w_{ij}\) è la più piccola ellisse che tocca un punto).
     3. Scelgo il lato migliore, inserisco il punto → nuovo poligono \(P_1\). Ripeto finché tutti i punti sono sul perimetro.
 
     Si chiama metodo **frattale** (*frangere*: inserire un punto = spezzare un lato).
